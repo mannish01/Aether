@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #0b0b0c;
+  --surface: #141417;
+  --surface-2: #1c1c21;
+  --border: #2a2a31;
+  --text: #eceae4;
+  --muted: #8b8b93;
+  --accent: #e8b931;
+  --accent-dim: rgba(232, 185, 49, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  min-height: 100dvh;
+}
+
+.font-serif-display {
+  font-family: 'Instrument Serif', Georgia, serif;
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* Subtle documentary Ken Burns motion classes */
+@keyframes kb-zoom-in {
+  from { transform: scale(1.0); }
+  to { transform: scale(1.13); }
+}
+
+@keyframes kb-zoom-out {
+  from { transform: scale(1.13); }
+  to { transform: scale(1.0); }
+}
+
+@keyframes kb-pan-left {
+  from { transform: scale(1.12) translateX(2.5%); }
+  to { transform: scale(1.12) translateX(-2.5%); }
+}
+
+@keyframes kb-pan-right {
+  from { transform: scale(1.12) translateX(-2.5%); }
+  to { transform: scale(1.12) translateX(2.5%); }
+}
+
+@keyframes map-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.7; }
+  50% { transform: scale(1.7); opacity: 0; }
+}
+
+.animate-kb-zoom_in {
+  animation: kb-zoom-in linear forwards;
+}
+.animate-kb-zoom_out {
+  animation: kb-zoom-out linear forwards;
+}
+.animate-kb-pan_left {
+  animation: kb-pan-left linear forwards;
+}
+.animate-kb-pan_right {
+  animation: kb-pan-right linear forwards;
+}
+.animate-map-pulse {
+  animation: map-pulse 1.8s ease-out infinite;
+  transform-origin: center;
+}
+
+/* Subtle film grain overlay */
+.film-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
+  background-size: 4px 4px;
+}
+
+/* Custom thin scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #2f2f37;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #44444f;
+}
