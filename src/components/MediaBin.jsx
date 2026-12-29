@@ -65,37 +65,48 @@ export default function MediaBin({
     setSearching(false);
   };
 
+  const tabs = [
+    { id: 'media', label: 'Media', Icon: FolderPlus },
+    { id: 'clips', label: 'Clips', Icon: ImageIcon },
+    { id: 'titles', label: 'Titles', Icon: Type },
+    { id: 'looks', label: 'Looks', Icon: Palette },
+    { id: 'script', label: 'Script', Icon: Sparkles },
+  ];
+  const activeTabMeta = tabs.find((t) => t.id === tab) || tabs[0];
+
   return (
-    <aside className="hidden lg:flex border-r border-[#3d3329] flex-col min-h-0 overflow-hidden bg-[#1d1814]">
-      {/* Icon-led Tabs */}
-      <div className="grid grid-cols-5 border-b border-[#3d3329] p-1.5 gap-1 shrink-0 bg-[#181410]">
-        {[
-          { id: 'media', label: 'Media', Icon: FolderPlus },
-          { id: 'clips', label: 'Clips', Icon: ImageIcon },
-          { id: 'titles', label: 'Text', Icon: Type },
-          { id: 'looks', label: 'Looks', Icon: Palette },
-          { id: 'script', label: 'Script', Icon: Sparkles },
-        ].map(({ id, label, Icon }) => {
+    <aside className="hidden lg:flex border-r border-[#3d3329] min-h-0 overflow-hidden bg-[#1d1814]">
+      {/* Narrow Vertical Tool Rail (like Premiere / Resolve) */}
+      <div className="w-11 border-r border-[#342b22] bg-[#14110e] flex flex-col items-center py-1.5 gap-1 shrink-0">
+        {tabs.map(({ id, label, Icon }) => {
           const active = tab === id;
           return (
             <button
               key={id}
               onClick={() => setTab(id)}
               title={label}
-              className={`py-1.5 rounded-sm text-[9.5px] font-mono-tech uppercase flex flex-col items-center justify-center gap-0.5 cursor-pointer transition-all border ${
-                active ? 'bg-[#302820] text-[#f4ebd9] border-[#4d3f31]' : 'text-[#8e7f6d] hover:text-[#f4ebd9] border-transparent'
+              className={`w-8 h-8 rounded-sm flex items-center justify-center cursor-pointer transition-all border ${
+                active
+                  ? 'bg-[#302820] border-[#4d3f31] shadow-inner'
+                  : 'text-[#8e7f6d] hover:text-[#f4ebd9] hover:bg-[#1f1a15] border-transparent'
               }`}
               style={active ? { color: preset.accent } : undefined}
             >
-              <Icon className="w-3.5 h-3.5" />
-              <span>{label}</span>
+              <Icon className="w-4 h-4" />
             </button>
           );
         })}
       </div>
 
-      {/* Content */}
-      <div className="flex-1 overflow-y-auto p-2.5 space-y-3 min-h-0">
+      {/* Drawer Panel */}
+      <div className="flex-1 flex flex-col min-w-0 min-h-0 overflow-hidden">
+        <div className="h-7 px-2.5 border-b border-[#2e261f] bg-[#16120e] flex items-center justify-between text-[9.5px] font-mono-tech uppercase tracking-wider shrink-0">
+          <span className="text-[#f0a830] font-semibold">{activeTabMeta.label}</span>
+          <span className="text-[#786958]">{tab === 'clips' ? shots.length : tab === 'media' ? mediaItems.length : ''}</span>
+        </div>
+
+        {/* Content */}
+        <div className="flex-1 overflow-y-auto p-2.5 space-y-3 min-h-0">
         {tab === 'media' && (
           <>
             <label className="w-full py-2.5 px-3 rounded-sm bg-[#26201a] hover:bg-[#302820] border border-dashed border-[#5a4b3b] hover:border-[var(--accent)] flex items-center justify-center gap-2 cursor-pointer transition-colors">
@@ -315,6 +326,7 @@ export default function MediaBin({
             </button>
           </div>
         )}
+        </div>
       </div>
     </aside>
   );
