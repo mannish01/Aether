@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Download } from 'lucide-react';
 import PixelLogo from './ui/PixelLogo.jsx';
+import NavbarRobotPet from './ui/NavbarRobotPet.jsx';
 
 const NAV_ITEMS = [
   { id: 'features', label: 'Features' },
@@ -36,14 +37,17 @@ export default function Navbar3D({ onDownload }) {
   return (
     <header className="fixed top-0 inset-x-0 z-50 h-16 pointer-events-none select-none">
       <div className="max-w-6xl mx-auto h-full px-5 sm:px-8 flex items-center justify-between gap-4">
-        {/* Free-floating stylized pixelated A logo */}
-        <a
-          href="#top"
-          aria-label="Aether home"
-          className="pointer-events-auto inline-flex items-center transition-transform duration-150 hover:scale-110 active:scale-95 shrink-0"
-        >
-          <PixelLogo size={28} />
-        </a>
+        {/* Free-floating stylized pixelated A logo + interactive walking robot pet */}
+        <div className="pointer-events-auto inline-flex items-center gap-2 shrink-0">
+          <a
+            href="#top"
+            aria-label="Aether home"
+            className="inline-flex items-center transition-transform duration-150 hover:scale-110 active:scale-95 shrink-0"
+          >
+            <PixelLogo size={28} />
+          </a>
+          <NavbarRobotPet />
+        </div>
 
         {/* Completely borderless floating links */}
         <nav className="pointer-events-auto hidden md:flex items-center gap-8">
