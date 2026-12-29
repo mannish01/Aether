@@ -1,14 +1,40 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #0b0b0c;
-  --surface: #141417;
-  --surface-2: #1c1c21;
-  --border: #2a2a31;
-  --text: #eceae4;
-  --muted: #8b8b93;
+  --bg: #070709;
+  --surface: #111115;
+  --surface-2: #18181f;
+  --border: rgba(255, 255, 255, 0.07);
+  --text: #f2f1ec;
+  --muted: #7a7a88;
   --accent: #e8b931;
   --accent-dim: rgba(232, 185, 49, 0.14);
+}
+
+/* Sleek slim range sliders */
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  outline: none;
+}
+
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  background: var(--accent);
+  cursor: pointer;
+  box-shadow: 0 0 0 2px #070709;
+  transition: transform 0.12s ease;
+}
+
+input[type='range']::-webkit-slider-thumb:hover {
+  transform: scale(1.25);
 }
 
 * {
@@ -71,6 +97,7 @@ body {
 }
 .animate-map-pulse {
   animation: map-pulse 1.8s ease-out infinite;
+  transform-box: fill-box;
   transform-origin: center;
 }
 

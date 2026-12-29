@@ -5,11 +5,11 @@
 
 const MEDIA_CACHE = new Map();
 
-export async function fetchArchivalImage(query) {
+export async function fetchArchivalImages(query, limit = 6) {
   const clean = String(query || '').trim();
-  if (!clean) return null;
+  if (!clean) return [];
 
-  const key = clean.toLowerCase();
+  const key = `${clean.toLowerCase()}::${limit}`;
   if (MEDIA_CACHE.has(key)) return MEDIA_CACHE.get(key);
 
   try {
@@ -19,14 +19,14 @@ export async function fetchArchivalImage(query) {
     url.searchParams.set('origin', '*');
     url.searchParams.set('generator', 'search');
     url.searchParams.set('gsrnamespace', '6'); // File: namespace
-    url.searchParams.set('gsrlimit', '6');
+    url.searchParams.set('gsrlimit', String(limit));
     url.searchParams.set('gsrsearch', `${clean} filetype:bitmap`);
     url.searchParams.set('prop', 'imageinfo');
     url.searchParams.set('iiprop', 'url|extmetadata|mime|size');
     url.searchParams.set('iiurlwidth', '1280');
 
     const res = await fetch(url.toString());
-    if (!res.ok) return null;
+    if (!res.ok) return [];
     const json = await res.json();
     const pages = Object.values(json?.query?.pages || {});
 
@@ -50,16 +50,23 @@ export async function fetchArchivalImage(query) {
           sourceUrl: info.descriptionurl || '',
         };
       })
-      .filter(Boolean);
+      .filter(Boolean)
+      .sort((a, b) => {
+        const aLand = a.width >= a.height * 0.9 ? 1 : 0;
+        const bLand = b.width >= b.height * 0.9 ? 1 : 0;
+        return bLand - aLand;
+      });
 
-    // Prefer landscape-friendly images for 16:9 documentary shots
-    const landscape = candidates.find((c) => c.width >= c.height * 0.9);
-    const chosen = landscape || candidates[0] || null;
-    if (chosen) MEDIA_CACHE.set(key, chosen);
-    return chosen;
+    if (candidates.length) MEDIA_CACHE.set(key, candidates);
+    return candidates;
   } catch {
-    return null;
+    return [];
   }
+}
+
+export async function fetchArchivalImage(query) {
+  const candidates = await fetchArchivalImages(query, 6);
+  return candidates[0] || null;
 }
 
 export function buildCreditsText(project) {

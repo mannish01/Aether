@@ -179,6 +179,23 @@ Script:
   }
 }
 
+export function retimeShots(shots) {
+  let cursor = 0;
+  return shots.map((shot, idx) => {
+    const rawDur = Number(shot.end) - Number(shot.start);
+    const dur = Number.isFinite(rawDur) && rawDur >= 1.5 ? Number(rawDur.toFixed(1)) : 4.5;
+    const start = Number(cursor.toFixed(1));
+    const end = Number((cursor + dur).toFixed(1));
+    cursor = end;
+    return {
+      ...shot,
+      id: shot.id || `shot_${idx + 1}`,
+      start,
+      end,
+    };
+  });
+}
+
 /**
  * Targeted single-shot natural language editor (e.g. "show it on the map of Berlin", "make it a title card", "zoom out").
  */
