@@ -75,9 +75,9 @@ export default function MediaBin({
   const activeTabMeta = tabs.find((t) => t.id === tab) || tabs[0];
 
   return (
-    <aside className="hidden lg:flex border-r border-[#3d3329] min-h-0 overflow-hidden bg-[#1d1814]">
-      {/* Narrow Vertical Tool Rail (like Premiere / Resolve) */}
-      <div className="w-11 border-r border-[#342b22] bg-[#14110e] flex flex-col items-center py-1.5 gap-1 shrink-0">
+    <aside className="hidden lg:flex border-r border-[#cfc8ba] min-h-0 overflow-hidden bg-[#f9f7f3]">
+      {/* Narrow Vertical Tool Rail */}
+      <div className="w-11 border-r border-[#cfc8ba] bg-[#ece8e0] flex flex-col items-center py-2 gap-1 shrink-0">
         {tabs.map(({ id, label, Icon }) => {
           const active = tab === id;
           return (
@@ -85,12 +85,11 @@ export default function MediaBin({
               key={id}
               onClick={() => setTab(id)}
               title={label}
-              className={`w-8 h-8 rounded-sm flex items-center justify-center cursor-pointer transition-all border ${
+              className={`w-8 h-8 rounded-md flex items-center justify-center cursor-pointer transition-all ${
                 active
-                  ? 'bg-[#302820] border-[#4d3f31] shadow-inner'
-                  : 'text-[#8e7f6d] hover:text-[#f4ebd9] hover:bg-[#1f1a15] border-transparent'
+                  ? 'bg-[#18181b] text-[#f9f7f3] shadow-sm'
+                  : 'text-[#6b665c] hover:text-[#18181b] hover:bg-[#e0dbd0]'
               }`}
-              style={active ? { color: preset.accent } : undefined}
             >
               <Icon className="w-4 h-4" />
             </button>
@@ -100,18 +99,18 @@ export default function MediaBin({
 
       {/* Drawer Panel */}
       <div className="flex-1 flex flex-col min-w-0 min-h-0 overflow-hidden">
-        <div className="h-7 px-2.5 border-b border-[#2e261f] bg-[#16120e] flex items-center justify-between text-[9.5px] font-mono-tech uppercase tracking-wider shrink-0">
-          <span className="text-[#f0a830] font-semibold">{activeTabMeta.label}</span>
-          <span className="text-[#786958]">{tab === 'clips' ? shots.length : tab === 'media' ? mediaItems.length : ''}</span>
+        <div className="h-7 px-3 border-b border-[#cfc8ba] bg-[#f9f7f3] flex items-center justify-between text-[11px] shrink-0">
+          <span className="font-semibold text-[#18181b]">{activeTabMeta.label}</span>
+          <span className="font-mono-tech text-[10px] text-[#7a7469]">{tab === 'clips' ? shots.length : tab === 'media' ? mediaItems.length : ''}</span>
         </div>
 
         {/* Content */}
         <div className="flex-1 overflow-y-auto p-2.5 space-y-3 min-h-0">
         {tab === 'media' && (
           <>
-            <label className="w-full py-2.5 px-3 rounded-sm bg-[#26201a] hover:bg-[#302820] border border-dashed border-[#5a4b3b] hover:border-[var(--accent)] flex items-center justify-center gap-2 cursor-pointer transition-colors">
-              <Upload className="w-3.5 h-3.5" style={{ color: preset.accent }} />
-              <span className="text-[10.5px] font-mono-tech uppercase text-[#f4ebd9]">Import Media</span>
+            <label className="w-full py-2.5 px-3 rounded-lg bg-[#ece8e0] hover:bg-[#e2ddd3] border border-dashed border-[#b6ae9f] hover:border-[#18181b] flex items-center justify-center gap-2 cursor-pointer transition-colors">
+              <Upload className="w-3.5 h-3.5 text-[#18181b]" />
+              <span className="text-xs font-medium text-[#18181b]">Import media</span>
               <input
                 type="file"
                 multiple
@@ -169,13 +168,13 @@ export default function MediaBin({
             {/* Archive Search */}
             <form
               onSubmit={handleSearchArchive}
-              className="flex items-center gap-1 p-1 rounded-sm bg-[#100d0a] border border-[#3d3329] focus-within:border-[var(--accent)]"
+              className="flex items-center gap-1 p-1 rounded-lg bg-[#ece8e0] border border-[#cfc8ba] focus-within:border-[#18181b]"
             >
               <input
                 value={searchQ}
                 onChange={(e) => setSearchQ(e.target.value)}
-                placeholder="ARCHIVE SEARCH..."
-                className="flex-1 min-w-0 bg-transparent px-2 py-1 text-[10.5px] font-mono-tech outline-none placeholder:text-[#6f6253]"
+                placeholder="Search archive..."
+                className="flex-1 min-w-0 bg-transparent px-2 py-1 text-xs outline-none text-[#18181b] placeholder:text-[#7a7469]"
               />
               <button
                 type="submit"

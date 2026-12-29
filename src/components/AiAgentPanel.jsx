@@ -37,17 +37,17 @@ export default function AiAgentPanel({
   return (
     <div className="flex flex-col h-full min-h-0">
       {/* Minimal Status Row */}
-      <div className="pb-2 mb-2 flex items-center justify-between text-[10px] font-mono-tech uppercase tracking-wider">
-        <span className="inline-flex items-center gap-1.5 text-[#9c8d7a]">
-          <span className="w-2 h-2 rounded-full animate-pulse" style={{ backgroundColor: preset.accent }} />
-          {provider === 'local' ? 'TAPE-AI' : provider}
+      <div className="pb-2 mb-2 flex items-center justify-between text-[11px]">
+        <span className="inline-flex items-center gap-1.5 text-[#6b665c] font-medium">
+          <span className="w-2 h-2 rounded-full" style={{ backgroundColor: preset.accent }} />
+          {provider === 'local' ? 'AI Co-Editor' : provider}
         </span>
         {canUndo && (
           <button
             onClick={onUndo}
-            className="inline-flex items-center gap-1 text-[#d4c6b0] hover:text-[#f4ebd9] cursor-pointer"
+            className="inline-flex items-center gap-1 text-[#524e46] hover:text-[#18181b] cursor-pointer"
           >
-            <Undo2 className="w-3 h-3" /> UNDO
+            <Undo2 className="w-3 h-3" /> Undo
           </button>
         )}
       </div>
@@ -63,10 +63,10 @@ export default function AiAgentPanel({
         {messages.map((msg) => (
           <div
             key={msg.id}
-            className={`rounded-sm px-3 py-2 text-[11px] font-mono-tech leading-snug border ${
+            className={`rounded-xl px-3 py-2 text-xs leading-snug ${
               msg.role === 'user'
-                ? 'bg-[#302820] text-[#f4ebd9] ml-5 border-[#4d3f31]'
-                : 'bg-[#14110e] text-[#e6dac6] mr-3 border-[#3d3329]'
+                ? 'bg-[#18181b] text-[#f9f7f3] ml-5'
+                : 'bg-[#ece8e0] text-[#18181b] mr-3 border border-[#dfd9cd]'
             }`}
           >
             <p>{msg.text}</p>
@@ -101,7 +101,7 @@ export default function AiAgentPanel({
             key={chip.label}
             onClick={() => onSendCommand(chip.cmd)}
             disabled={busy}
-            className="text-[9.5px] font-mono-tech uppercase px-2 py-1 rounded-sm bg-[#26201a] border border-[#3d3329] hover:border-[var(--accent)] text-[#e0d3bd] cursor-pointer disabled:opacity-40 transition-colors"
+            className="text-[10.5px] font-medium px-2.5 py-1 rounded-full bg-[#ece8e0] border border-[#d5cec0] hover:border-[#18181b] text-[#3a3731] cursor-pointer disabled:opacity-40 transition-colors"
           >
             {chip.label}
           </button>
@@ -111,19 +111,18 @@ export default function AiAgentPanel({
       {/* Sleek Composer */}
       <form
         onSubmit={handleSubmit}
-        className="flex items-center gap-1.5 p-1 rounded-sm bg-[#100d0a] border border-[#3d3329] focus-within:border-[var(--accent)] transition-colors"
+        className="flex items-center gap-1.5 p-1 rounded-full bg-[#ece8e0] border border-[#cfc8ba] focus-within:border-[#18181b] transition-colors"
       >
         <input
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="TYPE EDIT..."
-          className="flex-1 min-w-0 bg-transparent px-2.5 py-1.5 text-[11px] font-mono-tech outline-none placeholder:text-[#6f6253]"
+          placeholder="Ask AI to edit..."
+          className="flex-1 min-w-0 bg-transparent px-3 py-1.5 text-xs outline-none text-[#18181b] placeholder:text-[#7a7469]"
         />
         <button
           type="submit"
           disabled={busy || !input.trim()}
-          className="w-7 h-7 rounded-sm flex items-center justify-center cursor-pointer shrink-0 disabled:opacity-30 border-b-2 border-black/40 active:translate-y-[1px]"
-          style={{ backgroundColor: preset.accent, color: '#14110e' }}
+          className="w-7 h-7 rounded-full flex items-center justify-center cursor-pointer shrink-0 disabled:opacity-30 bg-[#18181b] text-[#f9f7f3] hover:bg-[#ff5a26] transition-colors"
         >
           <ArrowUp className="w-3.5 h-3.5 stroke-[2.5]" />
         </button>

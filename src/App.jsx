@@ -810,7 +810,7 @@ export default function App() {
 
   return (
     <div
-      className="h-dvh flex flex-col bg-[#14110e] text-[#f4ebd9] overflow-hidden"
+      className="h-dvh flex flex-col bg-[#f2efe9] text-[#18181b] overflow-hidden"
       style={{ '--accent': preset.accent, '--accent-dim': preset.accentDim }}
     >
       {audioUrl && <audio ref={audioRef} src={audioUrl} className="hidden" />}
@@ -902,21 +902,20 @@ export default function App() {
         />
 
         {/* RIGHT: AI Editing Agent / Manual Clip Inspector */}
-        <aside className="border-t lg:border-t-0 lg:border-l border-[#3d3329] bg-[#1d1814] flex flex-col min-h-0 overflow-hidden">
-          <div className="flex border-b border-[#24242b] p-1.5 gap-1 shrink-0">
+        <aside className="border-t lg:border-t-0 lg:border-l border-[#cfc8ba] bg-[#f9f7f3] text-[#18181b] flex flex-col min-h-0 overflow-hidden">
+          <div className="flex border-b border-[#cfc8ba] p-1.5 gap-1 shrink-0 bg-[#f2efe9]">
             <button
               onClick={() => setRightTab('agent')}
-              className={`flex-1 py-1.5 rounded-md text-[11px] font-medium cursor-pointer flex items-center justify-center gap-1.5 ${
-                rightTab === 'agent' ? 'bg-[#1c1c21] text-[#eceae4]' : 'text-[#8b8b93] hover:text-[#eceae4]'
+              className={`flex-1 py-1.5 rounded-md text-xs font-medium cursor-pointer flex items-center justify-center gap-1.5 transition-colors ${
+                rightTab === 'agent' ? 'bg-[#18181b] text-[#f9f7f3] shadow-sm' : 'text-[#6b665c] hover:text-[#18181b]'
               }`}
-              style={rightTab === 'agent' ? { color: preset.accent } : undefined}
             >
               <Bot className="w-3.5 h-3.5" /> AI Agent
             </button>
             <button
               onClick={() => setRightTab('inspector')}
-              className={`flex-1 py-1.5 rounded-md text-[11px] font-medium cursor-pointer flex items-center justify-center gap-1.5 ${
-                rightTab === 'inspector' ? 'bg-[#1c1c21] text-[#eceae4]' : 'text-[#8b8b93] hover:text-[#eceae4]'
+              className={`flex-1 py-1.5 rounded-md text-xs font-medium cursor-pointer flex items-center justify-center gap-1.5 transition-colors ${
+                rightTab === 'inspector' ? 'bg-[#18181b] text-[#f9f7f3] shadow-sm' : 'text-[#6b665c] hover:text-[#18181b]'
               }`}
             >
               <Sliders className="w-3.5 h-3.5" /> Inspector
@@ -1005,26 +1004,26 @@ export default function App() {
                     <div className="space-y-1">
                       <label className="text-[10px] font-mono-tech uppercase text-[#8b8b93]">Duration (s)</label>
                       <input
-                        type="number"
-                        min={1.5}
-                        max={30}
-                        step={0.5}
-                        value={Number((activeShot.end - activeShot.start).toFixed(1))}
-                        onChange={(e) => handleTrimShot(selectedIdx, e.target.value)}
-                        className="w-full rounded bg-[#141417] border border-[#2a2a31] px-2 py-1.5 text-xs outline-none focus:border-[var(--accent)]"
-                      />
-                    </div>
-                    <div className="space-y-1">
-                      <label className="text-[10px] font-mono-tech uppercase text-[#8b8b93]">Transition</label>
-                      <select
-                        value={activeShot.transition || 'cut'}
-                        onChange={(e) =>
-                          commitShots((prev) =>
-                            prev.map((s, i) => (i === selectedIdx ? { ...s, transition: e.target.value } : s))
-                          )
-                        }
-                        className="w-full rounded bg-[#141417] border border-[#2a2a31] px-2 py-1.5 text-xs outline-none"
-                      >
+                      type="number"
+                      min={1.5}
+                      max={30}
+                      step={0.5}
+                      value={Number((activeShot.end - activeShot.start).toFixed(1))}
+                      onChange={(e) => handleTrimShot(selectedIdx, e.target.value)}
+                      className="w-full rounded bg-[#ece8e0] border border-[#cfc8ba] px-2 py-1.5 text-xs text-[#18181b] outline-none focus:border-[#18181b]"
+                    />
+                  </div>
+                  <div className="space-y-1">
+                    <label className="text-[10px] font-mono-tech uppercase text-[#6b665c]">Transition</label>
+                    <select
+                      value={activeShot.transition || 'cut'}
+                      onChange={(e) =>
+                        commitShots((prev) =>
+                          prev.map((s, i) => (i === selectedIdx ? { ...s, transition: e.target.value } : s))
+                        )
+                      }
+                      className="w-full rounded bg-[#ece8e0] border border-[#cfc8ba] px-2 py-1.5 text-xs text-[#18181b] outline-none"
+                    >
                         <option value="cut">Hard Cut</option>
                         <option value="fade">Fade</option>
                       </select>
@@ -1032,7 +1031,7 @@ export default function App() {
                   </div>
 
                   <div className="space-y-1">
-                    <label className="text-[10px] font-mono-tech uppercase text-[#8b8b93]">Camera motion</label>
+                    <label className="text-[10px] font-mono-tech uppercase text-[#6b665c]">Camera motion</label>
                     <select
                       value={activeShot.motion || 'zoom_in'}
                       onChange={(e) =>
@@ -1040,7 +1039,7 @@ export default function App() {
                           prev.map((s, i) => (i === selectedIdx ? { ...s, motion: e.target.value } : s))
                         )
                       }
-                      className="w-full rounded bg-[#141417] border border-[#2a2a31] px-2 py-1.5 text-xs outline-none"
+                      className="w-full rounded bg-[#ece8e0] border border-[#cfc8ba] px-2 py-1.5 text-xs text-[#18181b] outline-none"
                     >
                       <option value="zoom_in">Slow zoom in</option>
                       <option value="zoom_out">Slow zoom out</option>
@@ -1222,7 +1221,7 @@ export default function App() {
                       onChange={(e) =>
                         setShots((prev) => prev.map((s, i) => (i === selectedIdx ? { ...s, text: e.target.value } : s)))
                       }
-                      className="w-full rounded bg-[#141417] border border-[#2a2a31] px-2 py-1.5 text-xs outline-none focus:border-[var(--accent)] resize-none"
+                      className="w-full rounded bg-[#ece8e0] border border-[#cfc8ba] px-2 py-1.5 text-xs text-[#18181b] outline-none focus:border-[#18181b] resize-none"
                     />
                     <input
                       value={activeShot.subtitle || ''}
@@ -1232,7 +1231,7 @@ export default function App() {
                         )
                       }
                       placeholder="Overlay badge label"
-                      className="w-full rounded bg-[#141417] border border-[#2a2a31] px-2 py-1.5 text-xs outline-none focus:border-[var(--accent)]"
+                      className="w-full rounded bg-[#ece8e0] border border-[#cfc8ba] px-2 py-1.5 text-xs text-[#18181b] outline-none focus:border-[#18181b]"
                     />
                   </div>
 
