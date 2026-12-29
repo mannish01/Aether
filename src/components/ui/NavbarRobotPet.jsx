@@ -2,10 +2,10 @@ import React, { useState, useEffect, useRef } from 'react';
 
 const WORDS = {
   walk: ['CUT', 'SYNC', 'MAP', 'ZOOM', 'CLIP', 'SNAP'],
-  climb: ['CLIMB', 'UP!', 'STEP', 'TOP!'],
-  hang: ['HANG', 'WHOA', 'HOLD', 'SWING'],
-  sit: ['CHILL', 'READY', 'WAIT'],
-  stop: ['HEY!', 'OH!', 'HI!', 'STOP'],
+  climb: ['UP!', 'STEP', 'TOP!'],
+  hang: ['WHOA', 'HOLD', 'SWING'],
+  sit: ['CHILL', 'READY'],
+  stop: ['HEY!', 'OH!', 'HI!'],
 };
 
 function pick(arr) {
@@ -13,24 +13,25 @@ function pick(arr) {
 }
 
 /**
- * Full-navbar autonomous humanoid pixel robot pet.
- * - Freezes/stops whenever the user interacts anywhere on the page.
- * - When the user is idle, roams across the entire navbar:
- *   walks, climbs up the pixelated A logo (with step progression),
- *   and hangs from the bottom edge of the navbar by its hands.
- * - Simple clean floating text with a curved SVG underline (no box, no glow).
+ * Humanoid pixel robot physically grounded on the navbar's bottom rail.
+ * - Feet rest directly on the 1px border when walking/sitting.
+ * - Hands grip that exact same border when hanging underneath.
+ * - Climbs up the left edge alongside the pixelated A logo.
+ * - Stops immediately on any user input; roams smoothly when idle.
  */
 export default function NavbarRobotPet() {
   const trackRef = useRef(null);
   const idleTimerRef = useRef(null);
   const isUserActiveRef = useRef(false);
+  const wordTimerRef = useRef(null);
+
   const stateRef = useRef({
     mode: 'walk', // 'walk' | 'to_logo' | 'climb' | 'hang' | 'sit' | 'stopped'
-    x: 90,
+    x: 68,
     dir: 1,
-    climbProgress: 0, // 0 bottom -> 1 top of logo
+    climbProgress: 0,
     climbDir: 1,
-    hangProgress: 0, // 0 upright -> 1 dangling below navbar
+    hangProgress: 0,
     hangTimer: 0,
     sitTimer: 0,
     frame: 0,
@@ -38,7 +39,7 @@ export default function NavbarRobotPet() {
 
   const [render, setRender] = useState({
     mode: 'walk',
-    x: 90,
+    x: 68,
     dir: 1,
     climbProgress: 0,
     hangProgress: 0,
@@ -46,23 +47,21 @@ export default function NavbarRobotPet() {
   });
   const [word, setWord] = useState('HI');
   const [showWord, setShowWord] = useState(true);
-  const wordTimerRef = useRef(null);
 
-  const say = (text, duration = 2000) => {
+  const say = (text, duration = 1800) => {
     setWord(text);
     setShowWord(true);
     if (wordTimerRef.current) clearTimeout(wordTimerRef.current);
     wordTimerRef.current = setTimeout(() => setShowWord(false), duration);
   };
 
-  // Global user activity detector: any interaction stops the robot; idle resumes roaming
   useEffect(() => {
     const onUserActivity = () => {
       if (!isUserActiveRef.current) {
         isUserActiveRef.current = true;
         if (stateRef.current.mode !== 'climb' && stateRef.current.mode !== 'hang') {
           stateRef.current.mode = 'stopped';
-          say(pick(WORDS.stop), 1400);
+          say(pick(WORDS.stop), 1300);
         }
       }
       if (idleTimerRef.current) clearTimeout(idleTimerRef.current);
@@ -71,16 +70,16 @@ export default function NavbarRobotPet() {
         const s = stateRef.current;
         if (s.mode === 'stopped') {
           const r = Math.random();
-          if (r < 0.3) {
+          if (r < 0.28) {
             s.mode = 'to_logo';
-            say('CLIMB', 1800);
-          } else if (r < 0.58) {
+            say('CLIMB', 1500);
+          } else if (r < 0.56) {
             s.mode = 'hang';
-            s.hangTimer = 28;
-            say(pick(WORDS.hang), 2200);
+            s.hangTimer = 30;
+            say(pick(WORDS.hang), 2000);
           } else {
             s.mode = 'walk';
-            say(pick(WORDS.walk), 1800);
+            say(pick(WORDS.walk), 1600);
           }
         }
       }, 1700);
@@ -95,74 +94,71 @@ export default function NavbarRobotPet() {
     };
   }, []);
 
-  // Main animation tick (runs smoothly at ~10 fps for crisp pixel motion)
   useEffect(() => {
     const tick = setInterval(() => {
       const s = stateRef.current;
-      const trackW = Math.max(260, (trackRef.current?.clientWidth || 900) - 34);
+      const trackW = Math.max(220, (trackRef.current?.clientWidth || 900) - 24);
       s.frame = (s.frame + 1) % 4;
 
       if (s.mode === 'stopped') {
-        s.hangProgress = Math.max(0, s.hangProgress - 0.15);
+        s.hangProgress = Math.max(0, s.hangProgress - 0.18);
       } else if (s.mode === 'walk') {
         s.climbProgress = 0;
         s.hangProgress = 0;
-        s.x += s.dir * 5;
-        if (s.x >= trackW) {
-          s.x = trackW;
+        s.x += s.dir * 3.5;
+        if (s.x >= trackW - 24) {
+          s.x = trackW - 24;
           s.dir = -1;
-        } else if (s.x <= 8) {
-          s.x = 8;
+        } else if (s.x <= 48) {
+          s.x = 48;
           s.dir = 1;
         }
 
-        // Occasionally pick a fun action while roaming idle
-        if (Math.random() < 0.025) {
+        if (Math.random() < 0.022) {
           const r = Math.random();
-          if (r < 0.32) {
+          if (r < 0.3) {
             s.mode = 'to_logo';
-            say('CLIMB', 1800);
-          } else if (r < 0.6) {
+            say('CLIMB', 1500);
+          } else if (r < 0.58) {
             s.mode = 'hang';
-            s.hangTimer = 26;
-            say(pick(WORDS.hang), 2200);
+            s.hangTimer = 28;
+            say(pick(WORDS.hang), 2000);
           } else {
             s.mode = 'sit';
             s.sitTimer = 18;
-            say(pick(WORDS.sit), 1800);
+            say(pick(WORDS.sit), 1600);
           }
         }
       } else if (s.mode === 'to_logo') {
         s.dir = -1;
-        s.x = Math.max(4, s.x - 7);
-        if (s.x <= 5) {
+        s.x = Math.max(20, s.x - 5.5);
+        if (s.x <= 22) {
           s.mode = 'climb';
           s.climbProgress = 0;
           s.climbDir = 1;
-          say('UP!', 1600);
+          say('UP!', 1500);
         }
       } else if (s.mode === 'climb') {
-        // Visible stepped climbing progression up & down the A logo
-        s.climbProgress += s.climbDir * 0.09;
+        s.climbProgress += s.climbDir * 0.08;
         if (s.climbProgress >= 1) {
           s.climbProgress = 1;
           s.climbDir = -1;
-          say('TOP!', 1500);
+          say('TOP!', 1400);
         } else if (s.climbProgress <= 0 && s.climbDir === -1) {
           s.climbProgress = 0;
           s.climbDir = 1;
           s.mode = isUserActiveRef.current ? 'stopped' : 'walk';
           s.dir = 1;
-          say('DOWN', 1400);
+          s.x = 48;
+          say('SYNC', 1300);
         }
       } else if (s.mode === 'hang') {
-        // Drop down to grip the bottom edge of the navbar
         s.hangProgress = Math.min(1, s.hangProgress + 0.16);
         s.hangTimer -= 1;
         if (s.hangTimer <= 0) {
           s.hangProgress = 0;
           s.mode = isUserActiveRef.current ? 'stopped' : 'walk';
-          say('SAFE', 1400);
+          say('SAFE', 1200);
         }
       } else if (s.mode === 'sit') {
         s.sitTimer -= 1;
@@ -179,7 +175,7 @@ export default function NavbarRobotPet() {
         hangProgress: s.hangProgress,
         frame: s.frame,
       });
-    }, 110);
+    }, 90);
 
     return () => clearInterval(tick);
   }, []);
@@ -189,14 +185,15 @@ export default function NavbarRobotPet() {
   const isWalking = render.mode === 'walk' || render.mode === 'to_logo';
   const isStopped = render.mode === 'stopped';
 
-  // Vertical position: climbs up the logo (-14px) or hangs down below navbar bottom (+30px)
-  const offsetY = isClimbing
-    ? 10 - render.climbProgress * 22
+  // Exact grounding relative to bottom rail (bottom: 0)
+  // Walking: feet sit flush ON the rail (translateY: 0)
+  // Climbing: climbs upward along the A logo (0 -> -24px)
+  // Hanging: drops downward BELOW the rail so hands grip the 1px line (+22px)
+  const translateY = isClimbing
+    ? -render.climbProgress * 24
     : isHanging
-    ? 10 + render.hangProgress * 24
-    : isWalking && render.frame % 2 === 0
-    ? 8
-    : 10;
+    ? render.hangProgress * 22
+    : 0;
 
   const legSwing = isWalking || isClimbing ? (render.frame % 2 === 0 ? 1 : -1) : 0;
   const hangSway = isHanging ? (render.frame < 2 ? -1 : 1) : 0;
@@ -205,43 +202,32 @@ export default function NavbarRobotPet() {
     <div
       ref={trackRef}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-x-0 inset-y-0 overflow-visible z-40"
+      className="pointer-events-none absolute inset-x-0 bottom-0 h-0 z-30 overflow-visible"
     >
       <div
         style={{
-          transform: `translate3d(${render.x}px, ${offsetY}px, 0)`,
-          transition: 'transform 110ms linear',
+          transform: `translate3d(${render.x}px, ${translateY}px, 0)`,
+          transition: 'transform 100ms linear',
         }}
-        className="absolute left-0 top-0 flex flex-col items-center"
+        className="absolute left-0 bottom-0 flex flex-col items-center"
       >
-        {/* Simple floating text with curved SVG underline (NO box, NO glow) */}
+        {/* Simple floating text with curved underline (appears below when hanging so it's always readable) */}
         <div
-          className={`mb-0.5 flex flex-col items-center transition-opacity duration-200 ${
-            showWord ? 'opacity-100' : 'opacity-0'
-          }`}
+          className={`absolute left-1/2 -translate-x-1/2 flex flex-col items-center transition-opacity duration-200 ${
+            isHanging ? 'top-full mt-0.5' : 'bottom-full mb-0.5'
+          } ${showWord ? 'opacity-100' : 'opacity-0'}`}
         >
-          <span className="text-[10px] font-semibold tracking-wider text-white/95 leading-none whitespace-nowrap">
+          <span className="text-[9.5px] font-medium tracking-wider text-white/90 leading-none whitespace-nowrap">
             {word}
           </span>
-          <svg
-            width="28"
-            height="6"
-            viewBox="0 0 28 6"
-            fill="none"
-            className="-mt-[1px]"
-          >
-            <path
-              d="M2 2 Q14 6.5 26 2"
-              stroke="#7da8ff"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-            />
+          <svg width="24" height="5" viewBox="0 0 24 5" fill="none">
+            <path d="M2 1.5 Q12 5 22 1.5" stroke="#7da8ff" strokeWidth="1.3" strokeLinecap="round" />
           </svg>
         </div>
 
-        {/* Tiny climb progress bar only while climbing the logo */}
+        {/* Tiny climb progression bar right above robot while climbing the logo */}
         {isClimbing && (
-          <div className="mb-0.5 w-6 h-[2px] bg-white/20 rounded-full overflow-hidden">
+          <div className="mb-0.5 w-5 h-[2px] bg-white/20 rounded-full overflow-hidden">
             <div
               className="h-full bg-[#7da8ff]"
               style={{ width: `${Math.round(render.climbProgress * 100)}%` }}
@@ -249,16 +235,16 @@ export default function NavbarRobotPet() {
           </div>
         )}
 
-        {/* 18x22 Humanoid Pixel Robot */}
+        {/* 18x22 Humanoid Pixel Robot grounded on bottom: 0 */}
         <svg
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 18 22"
-          width={24}
-          height={29}
+          width={20}
+          height={24}
           shapeRendering="crispEdges"
           style={{
-            transform: `scaleX(${render.dir}) ${isHanging ? `rotate(${hangSway * 5}deg)` : ''}`,
-            transformOrigin: isHanging ? 'top center' : 'center',
+            transform: `scaleX(${render.dir}) ${isHanging ? `rotate(${hangSway * 4}deg)` : ''}`,
+            transformOrigin: isHanging ? 'top center' : 'bottom center',
           }}
           className="block"
         >
@@ -266,11 +252,10 @@ export default function NavbarRobotPet() {
           <rect x="8" y="0" width="2" height="2" fill={isClimbing || isHanging ? '#ffd166' : '#73b8ff'} />
           <rect x="8" y="2" width="2" height="1" fill="#3578ff" />
 
-          {/* Humanoid Head & Visor */}
+          {/* Head */}
           <rect x="5" y="3" width="8" height="6" fill="#3578ff" />
           <rect x="5" y="3" width="8" height="1" fill="#9bc0ff" />
           <rect x="6" y="5" width="6" height="3" fill="#0b101b" />
-          {/* Eyes */}
           {isStopped ? (
             <g fill="#ffd166">
               <rect x="7" y="5" width="1" height="2" />
@@ -288,19 +273,17 @@ export default function NavbarRobotPet() {
             </g>
           )}
 
-          {/* Neck */}
+          {/* Neck & Torso */}
           <rect x="8" y="9" width="2" height="1" fill="#1c54e0" />
-
-          {/* Humanoid Torso */}
           <rect x="5" y="10" width="8" height="6" fill="#2363f5" />
           <rect x="6" y="11" width="6" height="1" fill="#73b8ff" />
           <rect x="8" y="12" width="2" height="2" fill="#dbe8ff" />
 
-          {/* Arms — raised UP when climbing or hanging off navbar bottom */}
+          {/* Arms — grip the navbar bottom rail when hanging, reach up when climbing */}
           {isHanging || isClimbing ? (
             <g fill="#8db4ff">
-              <rect x="3" y={legSwing > 0 ? '4' : '5'} width="2" height="6" />
-              <rect x="13" y={legSwing > 0 ? '5' : '4'} width="2" height="6" />
+              <rect x="3" y={legSwing > 0 ? '2' : '3'} width="2" height="8" />
+              <rect x="13" y={legSwing > 0 ? '3' : '2'} width="2" height="8" />
             </g>
           ) : (
             <g fill="#8db4ff">
@@ -309,10 +292,9 @@ export default function NavbarRobotPet() {
             </g>
           )}
 
-          {/* Legs — articulated walk/climb/dangle */}
+          {/* Legs & Feet */}
           <rect x="6" y={legSwing > 0 ? '16' : '15'} width="2" height="5" fill="#1c54e0" />
           <rect x="10" y={legSwing > 0 ? '15' : '16'} width="2" height="5" fill="#1c54e0" />
-          {/* Feet */}
           <rect x="5" y={legSwing > 0 ? '20' : '19'} width="3" height="2" fill="#dbe8ff" />
           <rect x="10" y={legSwing > 0 ? '19' : '20'} width="3" height="2" fill="#dbe8ff" />
         </svg>

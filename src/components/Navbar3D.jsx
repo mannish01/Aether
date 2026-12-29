@@ -11,8 +11,8 @@ const NAV_ITEMS = [
 ];
 
 /**
- * Completely borderless floating navigation with a full-width roaming
- * humanoid pixel robot pet that stops when the user interacts with the page.
+ * Seamless translucent navbar with a razor-thin bottom rail that serves as
+ * the exact ground line the humanoid robot walks along, climbs from, and hangs off.
  */
 export default function Navbar3D({ onDownload }) {
   const [activeId, setActiveId] = useState('features');
@@ -35,19 +35,19 @@ export default function Navbar3D({ onDownload }) {
   }, []);
 
   return (
-    <header className="fixed top-0 inset-x-0 z-50 h-16 pointer-events-none select-none">
+    <header className="fixed top-0 inset-x-0 z-50 h-14 bg-[#07090d]/45 backdrop-blur-md border-b border-white/[0.12] select-none">
       <div className="relative max-w-6xl mx-auto h-full px-5 sm:px-8 flex items-center justify-between gap-4">
         {/* Free-floating stylized pixelated A logo */}
         <a
           href="#top"
           aria-label="Aether home"
-          className="pointer-events-auto relative z-50 inline-flex items-center transition-transform duration-150 hover:scale-110 active:scale-95 shrink-0"
+          className="relative z-20 inline-flex items-center transition-transform duration-150 hover:scale-110 active:scale-95 shrink-0"
         >
-          <PixelLogo size={28} />
+          <PixelLogo size={26} />
         </a>
 
-        {/* Completely borderless floating links */}
-        <nav className="pointer-events-auto relative z-50 hidden md:flex items-center gap-8">
+        {/* Clean boxless nav links */}
+        <nav className="relative z-20 hidden md:flex items-center gap-8">
           {NAV_ITEMS.map((item) => {
             const active = activeId === item.id;
             return (
@@ -55,8 +55,8 @@ export default function Navbar3D({ onDownload }) {
                 key={item.id}
                 href={`#${item.id}`}
                 onClick={() => setActiveId(item.id)}
-                className={`text-[13px] font-medium transition-colors duration-150 cursor-pointer drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)] ${
-                  active ? 'text-white' : 'text-[#9cb0d1] hover:text-white'
+                className={`text-[13px] font-medium transition-colors duration-150 cursor-pointer ${
+                  active ? 'text-white' : 'text-[#9aa7be] hover:text-white'
                 }`}
               >
                 {item.label}
@@ -65,16 +65,16 @@ export default function Navbar3D({ onDownload }) {
           })}
         </nav>
 
-        {/* Borderless floating Download action */}
+        {/* Clean boxless Download action */}
         <button
           onClick={onDownload}
-          className="pointer-events-auto relative z-50 inline-flex items-center gap-1.5 text-[13px] font-medium text-[#7da8ff] hover:text-white transition-colors duration-150 cursor-pointer shrink-0 drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]"
+          className="relative z-20 inline-flex items-center gap-1.5 text-[13px] font-medium text-[#7da8ff] hover:text-white transition-colors duration-150 cursor-pointer shrink-0"
         >
           <Download className="w-3.5 h-3.5" />
           <span>Download</span>
         </button>
 
-        {/* Full-width roaming humanoid robot pet overlay */}
+        {/* Seamless robot track seated directly on the navbar's bottom rail */}
         <NavbarRobotPet />
       </div>
     </header>
