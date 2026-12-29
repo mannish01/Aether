@@ -65,8 +65,8 @@ export default function AiAgentPanel({
             key={msg.id}
             className={`rounded-2xl px-3 py-2 text-[12px] leading-snug ${
               msg.role === 'user'
-                ? 'bg-white/10 text-white ml-6'
-                : 'bg-[#14141a] text-[#e6e5df] mr-4 border border-white/[0.06]'
+                ? 'bg-[#26262e] text-white ml-6 border border-[#32323c]'
+                : 'bg-[#18181c] text-[#e4e4e7] mr-4 border border-[#26262c]'
             }`}
           >
             <p>{msg.text}</p>
@@ -122,8 +122,7 @@ export default function AiAgentPanel({
         <button
           type="submit"
           disabled={busy || !input.trim()}
-          className="w-7 h-7 rounded-full flex items-center justify-center cursor-pointer shrink-0 disabled:opacity-30 transition-transform active:scale-95"
-          style={{ backgroundColor: preset.accent, color: '#070709' }}
+          className="w-7 h-7 rounded-full flex items-center justify-center cursor-pointer shrink-0 disabled:opacity-30 transition-transform active:scale-95 bg-[#fafafa] text-[#09090b]"
         >
           <ArrowUp className="w-3.5 h-3.5 stroke-[2.5]" />
         </button>

@@ -66,12 +66,9 @@ export default function MediaBin({
   };
 
   return (
-    <aside
-      className="hidden lg:flex border-r border-white/[0.06] flex-col min-h-0 overflow-hidden bg-[#0c0c10]"
-      style={{ gridColumn: 'span 3 / span 3' }}
-    >
+    <aside className="hidden lg:flex border-r border-[#242429] flex-col min-h-0 overflow-hidden bg-[#111114]">
       {/* Icon-led Tabs */}
-      <div className="grid grid-cols-5 border-b border-white/[0.06] p-1.5 gap-1 shrink-0">
+      <div className="grid grid-cols-5 border-b border-[#242429] p-1.5 gap-1 shrink-0">
         {[
           { id: 'media', label: 'Media', Icon: FolderPlus },
           { id: 'clips', label: 'Clips', Icon: ImageIcon },
@@ -85,8 +82,8 @@ export default function MediaBin({
               key={id}
               onClick={() => setTab(id)}
               title={label}
-              className={`py-1.5 rounded-lg text-[9.5px] font-medium flex flex-col items-center justify-center gap-0.5 cursor-pointer transition-all ${
-                active ? 'bg-white/[0.08] text-white' : 'text-[#6e6e7a] hover:text-[#d4d3da]'
+              className={`py-1.5 rounded-lg text-[10px] font-medium flex flex-col items-center justify-center gap-0.5 cursor-pointer transition-all ${
+                active ? 'bg-[#202026] text-white' : 'text-[#7c7c88] hover:text-[#d4d4d8]'
               }`}
               style={active ? { color: preset.accent } : undefined}
             >

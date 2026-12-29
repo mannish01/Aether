@@ -808,13 +808,13 @@ export default function App() {
 
   return (
     <div
-      className="h-dvh flex flex-col bg-[#070709] text-[#f2f1ec] overflow-hidden"
+      className="h-dvh flex flex-col bg-[#09090b] text-[#f4f4f5] overflow-hidden"
       style={{ '--accent': preset.accent, '--accent-dim': preset.accentDim }}
     >
       {audioUrl && <audio ref={audioRef} src={audioUrl} className="hidden" />}
 
       {/* Top Studio Header */}
-      <header className="h-12 px-3 sm:px-4 border-b border-white/[0.06] bg-[#0a0a0e]/95 backdrop-blur flex items-center justify-between gap-2 shrink-0">
+      <header className="h-12 px-3 sm:px-4 border-b border-[#242429] bg-[#111114] flex items-center justify-between gap-2 shrink-0">
         <div className="flex items-center gap-2.5 min-w-0">
           <div className="flex items-center gap-1.5 shrink-0">
             <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: preset.accent }} />
@@ -939,16 +939,15 @@ export default function App() {
           </button>
           <button
             onClick={() => setShowExportModal(true)}
-            className="ml-1 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer"
-            style={{ backgroundColor: preset.accent, color: '#0b0b0c' }}
+            className="ml-1 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer bg-[#fafafa] text-[#09090b] hover:bg-white transition-colors"
           >
-            <Download className="w-3.5 h-3.5" /> export
+            <Download className="w-3.5 h-3.5" /> Export
           </button>
         </div>
       </header>
 
       {/* Main 3-Column NLE Workspace */}
-      <main className="flex-1 grid grid-cols-1 lg:grid-cols-12 min-h-0 overflow-hidden">
+      <main className="flex-1 grid grid-cols-1 lg:grid-cols-[276px_1fr_292px] min-h-0 overflow-hidden">
         {/* LEFT: Full Media Bin (Media, Clips, Text Templates, LUT Looks, Script & VO) */}
         <MediaBin
           shots={shots}
@@ -973,7 +972,7 @@ export default function App() {
         />
 
         {/* CENTER: Video Preview Stage */}
-        <section className="relative lg:col-span-6 p-4 sm:p-6 flex flex-col items-center justify-center min-h-0 overflow-hidden bg-[#060608]">
+        <section className="relative p-4 sm:p-6 flex flex-col items-center justify-center min-h-0 overflow-hidden studio-stage-bg">
           {/* Subtle ambient accent glow behind preview */}
           <div
             className="pointer-events-none absolute inset-0 opacity-[0.07]"
@@ -1048,7 +1047,7 @@ export default function App() {
         </section>
 
         {/* RIGHT: AI Editing Agent / Manual Clip Inspector */}
-        <aside className="lg:col-span-3 border-t lg:border-t-0 lg:border-l border-white/[0.06] bg-[#0c0c10] flex flex-col min-h-0 overflow-hidden">
+        <aside className="border-t lg:border-t-0 lg:border-l border-[#242429] bg-[#111114] flex flex-col min-h-0 overflow-hidden">
           <div className="flex border-b border-[#24242b] p-1.5 gap-1 shrink-0">
             <button
               onClick={() => setRightTab('agent')}
