@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Download } from 'lucide-react';
 import PixelLogo from './ui/PixelLogo.jsx';
-import NavbarRobotPet from './ui/NavbarRobotPet.jsx';
 
 const NAV_ITEMS = [
   { id: 'features', label: 'Features' },
@@ -125,9 +124,6 @@ export default function Navbar3D({ onDownload }) {
           <Download className="w-3.5 h-3.5" />
           <span>Download</span>
         </button>
-
-        {/* Seamless humanoid robot grounded directly on the bottom rail */}
-        <NavbarRobotPet />
       </div>
     </header>
   );
