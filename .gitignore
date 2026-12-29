@@ -4,3 +4,7 @@ dist
 *.local
 .env
 .env.*
+desktop/target
+*.aether.json
+out.mp4
+
