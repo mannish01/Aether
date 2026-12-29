@@ -50,7 +50,7 @@ export default function Navbar3D({ scrollProgress = 0, onDownload }) {
               'inset 0 1px 0 rgba(255,255,255,0.25), 0 4px 0 #0a0d15, 0 6px 12px rgba(0,0,0,0.5)',
           }}
         >
-          <PixelLogo size={20} className="transition-transform duration-150 group-hover:scale-110" />
+          <PixelLogo size={24} className="transition-transform duration-150 group-hover:scale-110" />
           <span className="font-display font-extrabold tracking-tight text-sm text-white leading-none">
             aether
           </span>
