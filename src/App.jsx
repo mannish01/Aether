@@ -17,7 +17,7 @@ import {
   Shield,
   Zap,
 } from 'lucide-react';
-import AetherScene3D from './components/AetherScene3D.jsx';
+import Navbar3D from './components/Navbar3D.jsx';
 import PinButton from './components/ui/PinButton.jsx';
 import MorphText from './components/ui/MorphText.jsx';
 import ScrollFillText from './components/ui/ScrollFillText.jsx';
@@ -216,54 +216,26 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen bg-[#07090d] text-white overflow-x-clip">
-      {/* Persistent Scroll-Linked WebGL 3D World */}
-      <AetherScene3D scrollProgress={scrollProgress} />
-
-      {/* Ambient radial vignette so text stays razor sharp over 3D */}
+      {/* Subtle ambient background (no big globe) */}
       <div
         aria-hidden="true"
-        className="fixed inset-0 z-[1] pointer-events-none"
+        className="fixed inset-0 z-0 pointer-events-none"
         style={{
-          background:
-            'radial-gradient(circle at 50% 45%, rgba(7,9,13,0.12) 0%, rgba(7,9,13,0.72) 72%, rgba(7,9,13,0.92) 100%)',
+          backgroundColor: '#07090d',
+          backgroundImage:
+            'radial-gradient(ellipse 70% 45% at 50% 0%, rgba(35,99,245,0.16), transparent 65%), radial-gradient(rgba(255,255,255,0.04) 1px, transparent 1px)',
+          backgroundSize: '100% 100%, 28px 28px',
         }}
       />
 
-      {/* Scroll Progress Hairline */}
-      <div className="fixed top-0 inset-x-0 z-50 h-[2px] bg-white/[0.06]">
-        <div
-          className="h-full bg-gradient-to-r from-[#2363f5] via-[#7da5ff] to-white transition-[width] duration-75"
-          style={{ width: `${scrollProgress * 100}%` }}
-        />
-      </div>
-
-      {/* Floating Glass Navbar */}
-      <header className="fixed top-3 inset-x-0 z-40 px-4 sm:px-6">
-        <div className="max-w-5xl mx-auto h-12 px-4 rounded-full bg-[#0c1018]/75 backdrop-blur-xl border border-white/[0.1] flex items-center justify-between gap-4 shadow-[0_8px_32px_rgba(0,0,0,0.45)]">
-          <a href="#top" className="flex items-center gap-2 shrink-0">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#2363f5] shadow-[0_0_12px_#2363f5]" />
-            <span className="font-display font-bold tracking-tight text-sm text-white">aether</span>
-          </a>
-
-          <nav className="hidden md:flex items-center gap-6 text-xs font-medium text-[#b5c0d4]">
-            <a href="#features" className="hover:text-white transition-colors">Features</a>
-            <a href="#showcase" className="hover:text-white transition-colors">Showcase</a>
-            <a href="#download" className="hover:text-white transition-colors">Desktop App</a>
-            <a href="#pricing" className="hover:text-white transition-colors">Pricing</a>
-          </nav>
-
-          <PinButton
-            size="sm"
-            variant="primary"
-            onClick={() => {
-              setJoined(false);
-              setModalPlatform(osLabel);
-            }}
-          >
-            Download
-          </PinButton>
-        </div>
-      </header>
+      {/* Hard 3D Mechanical Navbar */}
+      <Navbar3D
+        scrollProgress={scrollProgress}
+        onDownload={() => {
+          setJoined(false);
+          setModalPlatform(osLabel);
+        }}
+      />
 
       {/* ONE CONTINUOUS SCROLLING JOURNEY */}
       <main id="top" className="relative z-10">

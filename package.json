@@ -9,7 +9,9 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@pixi/react": "^9.0.1",
     "lucide-react": "^1.0.0",
+    "pixi.js": "^8.24.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "three": "^0.188.0"
