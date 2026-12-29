@@ -1,186 +1,322 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 
-const IDLE_REACTIONS = ['idle', 'happy', 'thinking', 'sleepy'];
-const WORDS = ['CUT!', 'SYNC!', 'PLAY!', 'MAP!', 'ZOOM!', 'CLIP!', 'SNAP!', 'VIBE!', 'NICE!', 'WOW!'];
-const CLICK_WORDS = ['BOOP!', 'YAY!', 'BEEP!', 'READY!', 'ACTION!', 'SPARK!'];
+const WORDS = {
+  walk: ['CUT', 'SYNC', 'MAP', 'ZOOM', 'CLIP', 'SNAP'],
+  climb: ['CLIMB', 'UP!', 'STEP', 'TOP!'],
+  hang: ['HANG', 'WHOA', 'HOLD', 'SWING'],
+  sit: ['CHILL', 'READY', 'WAIT'],
+  stop: ['HEY!', 'OH!', 'HI!', 'STOP'],
+};
+
+function pick(arr) {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
 
 /**
- * Interactive pixel-art robot pet beside the navbar logo.
- * Stays calmly parked until the pointer interacts with it, then glides,
- * flips toward the cursor, hops, and pops stylized speech bubbles.
+ * Full-navbar autonomous humanoid pixel robot pet.
+ * - Freezes/stops whenever the user interacts anywhere on the page.
+ * - When the user is idle, roams across the entire navbar:
+ *   walks, climbs up the pixelated A logo (with step progression),
+ *   and hangs from the bottom edge of the navbar by its hands.
+ * - Simple clean floating text with a curved SVG underline (no box, no glow).
  */
 export default function NavbarRobotPet() {
-  const zoneRef = useRef(null);
-  const [posX, setPosX] = useState(4);
-  const [dir, setDir] = useState(1);
-  const [reaction, setReaction] = useState('happy');
-  const [word, setWord] = useState('HI!');
-  const [showBubble, setShowBubble] = useState(true);
-  const [hopping, setHopping] = useState(false);
-  const [stepFrame, setStepFrame] = useState(0);
+  const trackRef = useRef(null);
+  const idleTimerRef = useRef(null);
+  const isUserActiveRef = useRef(false);
+  const stateRef = useRef({
+    mode: 'walk', // 'walk' | 'to_logo' | 'climb' | 'hang' | 'sit' | 'stopped'
+    x: 90,
+    dir: 1,
+    climbProgress: 0, // 0 bottom -> 1 top of logo
+    climbDir: 1,
+    hangProgress: 0, // 0 upright -> 1 dangling below navbar
+    hangTimer: 0,
+    sitTimer: 0,
+    frame: 0,
+  });
 
-  // Subtle idle expression change (no automatic walking)
+  const [render, setRender] = useState({
+    mode: 'walk',
+    x: 90,
+    dir: 1,
+    climbProgress: 0,
+    hangProgress: 0,
+    frame: 0,
+  });
+  const [word, setWord] = useState('HI');
+  const [showWord, setShowWord] = useState(true);
+  const wordTimerRef = useRef(null);
+
+  const say = (text, duration = 2000) => {
+    setWord(text);
+    setShowWord(true);
+    if (wordTimerRef.current) clearTimeout(wordTimerRef.current);
+    wordTimerRef.current = setTimeout(() => setShowWord(false), duration);
+  };
+
+  // Global user activity detector: any interaction stops the robot; idle resumes roaming
   useEffect(() => {
-    const mood = setInterval(() => {
-      setReaction((prev) => {
-        if (prev === 'love' || prev === 'excited') return 'idle';
-        return IDLE_REACTIONS[Math.floor(Math.random() * IDLE_REACTIONS.length)];
-      });
-    }, 4500);
-    return () => clearInterval(mood);
-  }, []);
-
-  // Auto-hide initial bubble gently after a moment
-  useEffect(() => {
-    const t = setTimeout(() => setShowBubble(false), 2600);
-    return () => clearTimeout(t);
-  }, []);
-
-  // Move ONLY on pointer interaction inside the robot zone
-  const handlePointerMove = useCallback(
-    (e) => {
-      const zone = zoneRef.current;
-      if (!zone) return;
-      const rect = zone.getBoundingClientRect();
-      const relX = e.clientX - rect.left - 13; // center of 26px sprite
-      const clamped = Math.max(0, Math.min(54, relX));
-      if (Math.abs(clamped - posX) > 2) {
-        setDir(clamped >= posX ? 1 : -1);
-        setPosX(clamped);
-        setStepFrame((f) => (f + 1) % 2);
+    const onUserActivity = () => {
+      if (!isUserActiveRef.current) {
+        isUserActiveRef.current = true;
+        if (stateRef.current.mode !== 'climb' && stateRef.current.mode !== 'hang') {
+          stateRef.current.mode = 'stopped';
+          say(pick(WORDS.stop), 1400);
+        }
       }
-    },
-    [posX]
-  );
+      if (idleTimerRef.current) clearTimeout(idleTimerRef.current);
+      idleTimerRef.current = setTimeout(() => {
+        isUserActiveRef.current = false;
+        const s = stateRef.current;
+        if (s.mode === 'stopped') {
+          const r = Math.random();
+          if (r < 0.3) {
+            s.mode = 'to_logo';
+            say('CLIMB', 1800);
+          } else if (r < 0.58) {
+            s.mode = 'hang';
+            s.hangTimer = 28;
+            say(pick(WORDS.hang), 2200);
+          } else {
+            s.mode = 'walk';
+            say(pick(WORDS.walk), 1800);
+          }
+        }
+      }, 1700);
+    };
 
-  const handlePointerEnter = useCallback(() => {
-    const nextWord = WORDS[Math.floor(Math.random() * WORDS.length)];
-    setReaction('happy');
-    setWord(nextWord);
-    setShowBubble(true);
+    const events = ['pointermove', 'mousedown', 'keydown', 'scroll', 'touchstart'];
+    events.forEach((ev) => window.addEventListener(ev, onUserActivity, { passive: true }));
+    return () => {
+      events.forEach((ev) => window.removeEventListener(ev, onUserActivity));
+      if (idleTimerRef.current) clearTimeout(idleTimerRef.current);
+      if (wordTimerRef.current) clearTimeout(wordTimerRef.current);
+    };
   }, []);
 
-  const handlePointerLeave = useCallback(() => {
-    setReaction('idle');
-    setTimeout(() => setShowBubble(false), 900);
+  // Main animation tick (runs smoothly at ~10 fps for crisp pixel motion)
+  useEffect(() => {
+    const tick = setInterval(() => {
+      const s = stateRef.current;
+      const trackW = Math.max(260, (trackRef.current?.clientWidth || 900) - 34);
+      s.frame = (s.frame + 1) % 4;
+
+      if (s.mode === 'stopped') {
+        s.hangProgress = Math.max(0, s.hangProgress - 0.15);
+      } else if (s.mode === 'walk') {
+        s.climbProgress = 0;
+        s.hangProgress = 0;
+        s.x += s.dir * 5;
+        if (s.x >= trackW) {
+          s.x = trackW;
+          s.dir = -1;
+        } else if (s.x <= 8) {
+          s.x = 8;
+          s.dir = 1;
+        }
+
+        // Occasionally pick a fun action while roaming idle
+        if (Math.random() < 0.025) {
+          const r = Math.random();
+          if (r < 0.32) {
+            s.mode = 'to_logo';
+            say('CLIMB', 1800);
+          } else if (r < 0.6) {
+            s.mode = 'hang';
+            s.hangTimer = 26;
+            say(pick(WORDS.hang), 2200);
+          } else {
+            s.mode = 'sit';
+            s.sitTimer = 18;
+            say(pick(WORDS.sit), 1800);
+          }
+        }
+      } else if (s.mode === 'to_logo') {
+        s.dir = -1;
+        s.x = Math.max(4, s.x - 7);
+        if (s.x <= 5) {
+          s.mode = 'climb';
+          s.climbProgress = 0;
+          s.climbDir = 1;
+          say('UP!', 1600);
+        }
+      } else if (s.mode === 'climb') {
+        // Visible stepped climbing progression up & down the A logo
+        s.climbProgress += s.climbDir * 0.09;
+        if (s.climbProgress >= 1) {
+          s.climbProgress = 1;
+          s.climbDir = -1;
+          say('TOP!', 1500);
+        } else if (s.climbProgress <= 0 && s.climbDir === -1) {
+          s.climbProgress = 0;
+          s.climbDir = 1;
+          s.mode = isUserActiveRef.current ? 'stopped' : 'walk';
+          s.dir = 1;
+          say('DOWN', 1400);
+        }
+      } else if (s.mode === 'hang') {
+        // Drop down to grip the bottom edge of the navbar
+        s.hangProgress = Math.min(1, s.hangProgress + 0.16);
+        s.hangTimer -= 1;
+        if (s.hangTimer <= 0) {
+          s.hangProgress = 0;
+          s.mode = isUserActiveRef.current ? 'stopped' : 'walk';
+          say('SAFE', 1400);
+        }
+      } else if (s.mode === 'sit') {
+        s.sitTimer -= 1;
+        if (s.sitTimer <= 0) {
+          s.mode = isUserActiveRef.current ? 'stopped' : 'walk';
+        }
+      }
+
+      setRender({
+        mode: s.mode,
+        x: s.x,
+        dir: s.dir,
+        climbProgress: s.climbProgress,
+        hangProgress: s.hangProgress,
+        frame: s.frame,
+      });
+    }, 110);
+
+    return () => clearInterval(tick);
   }, []);
 
-  const handleBoop = useCallback(() => {
-    const nextWord = CLICK_WORDS[Math.floor(Math.random() * CLICK_WORDS.length)];
-    setReaction(Math.random() > 0.5 ? 'excited' : 'love');
-    setWord(nextWord);
-    setShowBubble(true);
-    setHopping(true);
-    setTimeout(() => setHopping(false), 420);
-  }, []);
+  const isClimbing = render.mode === 'climb';
+  const isHanging = render.mode === 'hang';
+  const isWalking = render.mode === 'walk' || render.mode === 'to_logo';
+  const isStopped = render.mode === 'stopped';
+
+  // Vertical position: climbs up the logo (-14px) or hangs down below navbar bottom (+30px)
+  const offsetY = isClimbing
+    ? 10 - render.climbProgress * 22
+    : isHanging
+    ? 10 + render.hangProgress * 24
+    : isWalking && render.frame % 2 === 0
+    ? 8
+    : 10;
+
+  const legSwing = isWalking || isClimbing ? (render.frame % 2 === 0 ? 1 : -1) : 0;
+  const hangSway = isHanging ? (render.frame < 2 ? -1 : 1) : 0;
 
   return (
     <div
-      ref={zoneRef}
-      onPointerMove={handlePointerMove}
-      onPointerEnter={handlePointerEnter}
-      onPointerLeave={handlePointerLeave}
-      className="relative hidden sm:flex items-center h-10 w-[86px] pointer-events-auto shrink-0 select-none"
-      title="Move pointer or click the Aether bot"
+      ref={trackRef}
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-x-0 inset-y-0 overflow-visible z-40"
     >
-      <button
-        type="button"
-        onClick={handleBoop}
+      <div
         style={{
-          transform: `translateX(${posX}px) ${hopping ? 'translateY(-8px)' : 'translateY(0)'}`,
-          transition: 'transform 260ms cubic-bezier(0.22, 1, 0.36, 1)',
+          transform: `translate3d(${render.x}px, ${offsetY}px, 0)`,
+          transition: 'transform 110ms linear',
         }}
-        className="relative cursor-pointer focus:outline-none"
-        aria-label="Interactive Aether robot pet"
+        className="absolute left-0 top-0 flex flex-col items-center"
       >
-        {/* Stylized glowing speech bubble with tail pointer */}
-        <span
-          className={`pointer-events-none absolute top-full mt-2 left-1/2 -translate-x-1/2 px-2.5 py-[3px] rounded-full bg-gradient-to-r from-[#112042] via-[#1b3a7d] to-[#112042] border border-[#6da0ff]/80 shadow-[0_6px_20px_rgba(35,99,245,0.55),inset_0_1px_0_rgba(255,255,255,0.3)] whitespace-nowrap transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] flex items-center gap-1 ${
-            showBubble ? 'opacity-100 scale-100 translate-y-0' : 'opacity-0 scale-50 -translate-y-2'
+        {/* Simple floating text with curved SVG underline (NO box, NO glow) */}
+        <div
+          className={`mb-0.5 flex flex-col items-center transition-opacity duration-200 ${
+            showWord ? 'opacity-100' : 'opacity-0'
           }`}
         >
-          {/* Tail triangle */}
-          <span
-            aria-hidden="true"
-            className="absolute -top-[5px] left-1/2 -translate-x-1/2 w-2 h-2 rotate-45 bg-[#1b3a7d] border-l border-t border-[#6da0ff]/80"
-          />
-          <span className="w-1.5 h-1.5 rounded-full bg-[#73f0ff] shadow-[0_0_6px_#73f0ff]" />
-          <span className="font-display italic font-extrabold text-[11px] tracking-wide bg-gradient-to-r from-white via-[#d9e8ff] to-[#73f0ff] bg-clip-text text-transparent">
+          <span className="text-[10px] font-semibold tracking-wider text-white/95 leading-none whitespace-nowrap">
             {word}
           </span>
-        </span>
+          <svg
+            width="28"
+            height="6"
+            viewBox="0 0 28 6"
+            fill="none"
+            className="-mt-[1px]"
+          >
+            <path
+              d="M2 2 Q14 6.5 26 2"
+              stroke="#7da8ff"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+            />
+          </svg>
+        </div>
 
-        {/* 16x16 Pixel-art Robot Sprite */}
+        {/* Tiny climb progress bar only while climbing the logo */}
+        {isClimbing && (
+          <div className="mb-0.5 w-6 h-[2px] bg-white/20 rounded-full overflow-hidden">
+            <div
+              className="h-full bg-[#7da8ff]"
+              style={{ width: `${Math.round(render.climbProgress * 100)}%` }}
+            />
+          </div>
+        )}
+
+        {/* 18x22 Humanoid Pixel Robot */}
         <svg
           xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 16 16"
-          width={26}
-          height={26}
+          viewBox="0 0 18 22"
+          width={24}
+          height={29}
           shapeRendering="crispEdges"
           style={{
-            transform: `scaleX(${dir})`,
-            filter: 'drop-shadow(0 3px 8px rgba(35,99,245,0.35))',
+            transform: `scaleX(${render.dir}) ${isHanging ? `rotate(${hangSway * 5}deg)` : ''}`,
+            transformOrigin: isHanging ? 'top center' : 'center',
           }}
           className="block"
         >
           {/* Antenna */}
-          <rect
-            x="7"
-            y="0"
-            width="2"
-            height="2"
-            fill={reaction === 'excited' || reaction === 'love' ? '#ff6b9d' : '#73b8ff'}
-          />
-          <rect x="7" y="2" width="2" height="1" fill="#3578ff" />
+          <rect x="8" y="0" width="2" height="2" fill={isClimbing || isHanging ? '#ffd166' : '#73b8ff'} />
+          <rect x="8" y="2" width="2" height="1" fill="#3578ff" />
 
-          {/* Head */}
-          <rect x="3" y="3" width="10" height="8" fill="#3578ff" />
-          <rect x="3" y="3" width="10" height="1" fill="#8db4ff" />
-          <rect x="2" y="5" width="1" height="4" fill="#1c54e0" />
-          <rect x="13" y="5" width="1" height="4" fill="#1c54e0" />
-          <rect x="4" y="5" width="8" height="4" fill="#0b101b" />
-
-          {/* Eyes by reaction */}
-          {reaction === 'happy' || reaction === 'excited' ? (
-            <g fill="#73f0ff">
-              <rect x="5" y="6" width="2" height="1" />
-              <rect x="9" y="6" width="2" height="1" />
-              {reaction === 'excited' && (
-                <>
-                  <rect x="5" y="7" width="1" height="1" fill="#ffffff" />
-                  <rect x="10" y="7" width="1" height="1" fill="#ffffff" />
-                </>
-              )}
-            </g>
-          ) : reaction === 'love' ? (
-            <g fill="#ff6b9d">
-              <rect x="5" y="6" width="2" height="2" />
-              <rect x="9" y="6" width="2" height="2" />
-            </g>
-          ) : reaction === 'sleepy' ? (
-            <g fill="#8db4ff">
-              <rect x="5" y="7" width="2" height="1" />
-              <rect x="9" y="7" width="2" height="1" />
-            </g>
-          ) : reaction === 'thinking' ? (
+          {/* Humanoid Head & Visor */}
+          <rect x="5" y="3" width="8" height="6" fill="#3578ff" />
+          <rect x="5" y="3" width="8" height="1" fill="#9bc0ff" />
+          <rect x="6" y="5" width="6" height="3" fill="#0b101b" />
+          {/* Eyes */}
+          {isStopped ? (
             <g fill="#ffd166">
-              <rect x="6" y="6" width="2" height="2" />
-              <rect x="10" y="6" width="1" height="2" />
+              <rect x="7" y="5" width="1" height="2" />
+              <rect x="10" y="5" width="1" height="2" />
+            </g>
+          ) : isHanging ? (
+            <g fill="#ffffff">
+              <rect x="7" y="5" width="2" height="2" />
+              <rect x="10" y="5" width="1" height="2" />
             </g>
           ) : (
             <g fill="#73f0ff">
-              <rect x="5" y="6" width="2" height="2" />
-              <rect x="9" y="6" width="2" height="2" />
+              <rect x="7" y="6" width="1" height="1" />
+              <rect x="10" y="6" width="1" height="1" />
             </g>
           )}
 
-          {/* Body & pointer-reactive stepping feet */}
-          <rect x="4" y="11" width="8" height="3" fill="#1c54e0" />
-          <rect x="6" y="12" width="4" height="1" fill="#73b8ff" />
-          <rect x="4" y={stepFrame === 0 ? '14' : '13'} width="2" height="2" fill="#8db4ff" />
-          <rect x="10" y={stepFrame === 0 ? '13' : '14'} width="2" height="2" fill="#8db4ff" />
+          {/* Neck */}
+          <rect x="8" y="9" width="2" height="1" fill="#1c54e0" />
+
+          {/* Humanoid Torso */}
+          <rect x="5" y="10" width="8" height="6" fill="#2363f5" />
+          <rect x="6" y="11" width="6" height="1" fill="#73b8ff" />
+          <rect x="8" y="12" width="2" height="2" fill="#dbe8ff" />
+
+          {/* Arms — raised UP when climbing or hanging off navbar bottom */}
+          {isHanging || isClimbing ? (
+            <g fill="#8db4ff">
+              <rect x="3" y={legSwing > 0 ? '4' : '5'} width="2" height="6" />
+              <rect x="13" y={legSwing > 0 ? '5' : '4'} width="2" height="6" />
+            </g>
+          ) : (
+            <g fill="#8db4ff">
+              <rect x="3" y={legSwing > 0 ? '10' : '11'} width="2" height="5" />
+              <rect x="13" y={legSwing > 0 ? '11' : '10'} width="2" height="5" />
+            </g>
+          )}
+
+          {/* Legs — articulated walk/climb/dangle */}
+          <rect x="6" y={legSwing > 0 ? '16' : '15'} width="2" height="5" fill="#1c54e0" />
+          <rect x="10" y={legSwing > 0 ? '15' : '16'} width="2" height="5" fill="#1c54e0" />
+          {/* Feet */}
+          <rect x="5" y={legSwing > 0 ? '20' : '19'} width="3" height="2" fill="#dbe8ff" />
+          <rect x="10" y={legSwing > 0 ? '19' : '20'} width="3" height="2" fill="#dbe8ff" />
         </svg>
-      </button>
+      </div>
     </div>
   );
 }
