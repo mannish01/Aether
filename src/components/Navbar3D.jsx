@@ -10,8 +10,8 @@ const NAV_ITEMS = [
 ];
 
 /**
- * Clean hard-3D extruded navbar chassis with free-floating pixelated A logo
- * and boxless navigation links.
+ * Seamless edge-to-edge translucent top bar (Apple / Linear style)
+ * with free-floating pixelated A logo and boxless links.
  */
 export default function Navbar3D({ onDownload }) {
   const [activeId, setActiveId] = useState('features');
@@ -34,21 +34,15 @@ export default function Navbar3D({ onDownload }) {
   }, []);
 
   return (
-    <header className="fixed top-4 inset-x-0 z-50 px-4 sm:px-6 pointer-events-none select-none">
-      <div
-        className="pointer-events-auto relative max-w-5xl mx-auto rounded-2xl bg-gradient-to-b from-[#1a2130] to-[#0f131d] border-2 border-[#2a344a] px-5 sm:px-6 h-14 flex items-center justify-between gap-4"
-        style={{
-          boxShadow:
-            'inset 0 1px 0 rgba(255,255,255,0.22), inset 0 -2px 0 rgba(0,0,0,0.45), 0 6px 0 #070a11, 0 16px 34px rgba(0,0,0,0.78)',
-        }}
-      >
-        {/* Free-floating stylized pixelated A logo (no box, no text) */}
+    <header className="fixed top-0 inset-x-0 z-50 h-14 bg-[#07090d]/72 backdrop-blur-xl border-b border-white/[0.08] select-none">
+      <div className="max-w-6xl mx-auto h-full px-5 sm:px-8 flex items-center justify-between gap-4">
+        {/* Free-floating stylized pixelated A logo */}
         <a
           href="#top"
           aria-label="Aether home"
           className="inline-flex items-center transition-transform duration-150 hover:scale-110 active:scale-95 shrink-0"
         >
-          <PixelLogo size={30} />
+          <PixelLogo size={26} />
         </a>
 
         {/* Boxless nav links */}
@@ -60,25 +54,22 @@ export default function Navbar3D({ onDownload }) {
                 key={item.id}
                 href={`#${item.id}`}
                 onClick={() => setActiveId(item.id)}
-                className={`relative text-sm font-medium tracking-wide transition-colors duration-150 cursor-pointer ${
-                  active ? 'text-white' : 'text-[#9cb0d1] hover:text-white'
+                className={`text-[13px] font-medium transition-colors duration-150 cursor-pointer ${
+                  active ? 'text-white' : 'text-[#9aa7be] hover:text-white'
                 }`}
               >
                 {item.label}
-                {active && (
-                  <span className="absolute left-0 right-0 -bottom-1.5 h-[2px] rounded-full bg-[#3b7bff] shadow-[0_0_8px_#3b7bff]" />
-                )}
               </a>
             );
           })}
         </nav>
 
-        {/* Boxless Download link/action */}
+        {/* Boxless Download action */}
         <button
           onClick={onDownload}
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#7da8ff] hover:text-white transition-colors duration-150 cursor-pointer shrink-0"
+          className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#7da8ff] hover:text-white transition-colors duration-150 cursor-pointer shrink-0"
         >
-          <Download className="w-4 h-4" />
+          <Download className="w-3.5 h-3.5" />
           <span>Download</span>
         </button>
       </div>
