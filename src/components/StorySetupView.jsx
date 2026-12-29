@@ -41,7 +41,7 @@ export default function StorySetupView({
   preset,
 }) {
   return (
-    <main className="flex-1 overflow-y-auto bg-[#0d0d0f] px-4 py-8 sm:py-12">
+    <main className="flex-1 overflow-y-auto bg-[#0b0d10] px-4 py-8 sm:py-12">
       <div className="max-w-3xl mx-auto space-y-6">
         {/* Heading */}
         <div className="space-y-1.5">
@@ -63,7 +63,7 @@ export default function StorySetupView({
                 onStyleChange(story.style);
                 onScriptChange(story.script);
               }}
-              className="text-left p-3.5 rounded-xl bg-[#151518] border border-[#2c2c34] hover:border-[#3f3f4a] transition-colors cursor-pointer space-y-1"
+              className="text-left p-3.5 rounded-xl bg-[#13161b] border border-[#242a34] hover:border-[#3f3f4a] transition-colors cursor-pointer space-y-1"
             >
               <div className="text-xs font-medium text-[#f4f4f5] truncate">{story.title}</div>
               <div className="text-[11px] text-[#8e8e98] flex items-center gap-1.5">
@@ -75,14 +75,14 @@ export default function StorySetupView({
         </div>
 
         {/* Main Script Card */}
-        <div className="rounded-2xl bg-[#151518] border border-[#2c2c34] p-4 sm:p-5 space-y-4">
+        <div className="rounded-2xl bg-[#13161b] border border-[#242a34] p-4 sm:p-5 space-y-4">
           <div className="space-y-1.5">
             <label className="text-xs font-medium text-[#b4b4bd]">Project title</label>
             <input
               value={title}
               onChange={(e) => onTitleChange(e.target.value)}
               placeholder="e.g. The Missing Mona Lisa (1911)"
-              className="w-full rounded-lg bg-[#0d0d0f] border border-[#2c2c34] px-3 py-2 text-sm text-[#f4f4f5] outline-none focus:border-[#3b82f6]"
+              className="w-full rounded-lg bg-[#0b0d10] border border-[#242a34] px-3 py-2 text-sm text-[#f4f4f5] outline-none focus:border-[#3b82f6]"
             />
           </div>
 
@@ -93,7 +93,7 @@ export default function StorySetupView({
               onChange={(e) => onScriptChange(e.target.value)}
               rows={8}
               placeholder="Paste your documentary script here. Mention cities, years, or events to auto-generate animated maps and archival visuals..."
-              className="w-full rounded-lg bg-[#0d0d0f] border border-[#2c2c34] p-3 text-sm leading-relaxed text-[#f4f4f5] outline-none focus:border-[#3b82f6] resize-y"
+              className="w-full rounded-lg bg-[#0b0d10] border border-[#242a34] p-3 text-sm leading-relaxed text-[#f4f4f5] outline-none focus:border-[#3b82f6] resize-y"
             />
           </div>
 
@@ -110,8 +110,8 @@ export default function StorySetupView({
                       onClick={() => onStyleChange(st.id)}
                       className="px-3 py-1.5 rounded-lg text-xs font-medium border cursor-pointer transition-colors"
                       style={{
-                        backgroundColor: active ? st.accentDim : '#0d0d0f',
-                        borderColor: active ? st.accent : '#2c2c34',
+                        backgroundColor: active ? st.accentDim : '#0b0d10',
+                        borderColor: active ? st.accent : '#242a34',
                         color: active ? st.accent : '#b4b4bd',
                       }}
                     >
@@ -122,7 +122,7 @@ export default function StorySetupView({
               </div>
             </div>
 
-            <label className="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg border border-dashed border-[#3a3a45] hover:border-[#60a5fa] bg-[#0d0d0f] text-xs text-[#d4d4dc] cursor-pointer shrink-0">
+            <label className="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg border border-dashed border-[#3a3a45] hover:border-[#60a5fa] bg-[#0b0d10] text-xs text-[#d4d4dc] cursor-pointer shrink-0">
               <Upload className="w-3.5 h-3.5" />
               {audioUrl ? `Voice-over (${audioDuration?.toFixed(1) || '—'}s)` : 'Add voice-over (.mp3 / .wav)'}
               <input type="file" accept="audio/*" onChange={onAudioUpload} className="hidden" />
@@ -140,7 +140,7 @@ export default function StorySetupView({
               onClick={onGenerate}
               disabled={generating || !script.trim()}
               className="px-5 py-2.5 rounded-lg text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 transition-colors"
-              style={{ backgroundColor: preset.accent, color: '#0d0d0f' }}
+              style={{ backgroundColor: preset.accent, color: '#0b0d10' }}
             >
               {generating ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
               {generating ? 'Building documentary...' : 'Build documentary'}

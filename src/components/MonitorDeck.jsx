@@ -55,14 +55,14 @@ export default function MonitorDeck({
   const bars = 8;
 
   return (
-    <section className="flex flex-col min-h-0 overflow-hidden studio-stage-bg border-r border-[#26262e]">
+    <section className="flex flex-col min-h-0 overflow-hidden studio-stage-bg border-r border-[#1d222a]">
       {/* Slim Monitor Header */}
-      <div className="h-8 px-3 border-b border-[#222229] bg-[#121215] flex items-center justify-between text-[11px] shrink-0">
+      <div className="h-8 px-3 border-b border-[#1a1f27] bg-[#101318] flex items-center justify-between text-[11px] shrink-0">
         <div className="flex items-center gap-2 min-w-0">
           <span className="font-medium text-[#e4e4e7]">Preview</span>
           <span className="font-mono-tech text-[10px] text-[#71717a]">{resLabel}</span>
           {shot?.location && (
-            <span className="hidden sm:inline-flex items-center gap-1 text-[10px] text-[#a1a1aa] px-1.5 py-0.5 rounded bg-[#1e1e23]">
+            <span className="hidden sm:inline-flex items-center gap-1 text-[10px] text-[#a1a1aa] px-1.5 py-0.5 rounded bg-[#181c22]">
               <MapPin className="w-2.5 h-2.5" style={{ color: preset.accent }} />
               {shot.location}
             </span>
@@ -73,7 +73,7 @@ export default function MonitorDeck({
           title="Safe area guides"
           className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] cursor-pointer transition-colors"
           style={{
-            backgroundColor: showSafeArea ? '#26262d' : 'transparent',
+            backgroundColor: showSafeArea ? '#1d222a' : 'transparent',
             color: showSafeArea ? '#f4f4f5' : '#8e8e98',
           }}
         >
@@ -104,8 +104,8 @@ export default function MonitorDeck({
       </div>
 
       {/* Transport Bar */}
-      <div className="h-12 px-3 border-t border-[#26262e] bg-[#151518] flex items-center justify-between gap-2 shrink-0 select-none">
-        <div className="font-mono-tech text-xs tabular-nums text-[#e4e4e7] bg-[#0d0d0f] border border-[#26262e] px-2.5 py-1 rounded-md shrink-0">
+      <div className="h-12 px-3 border-t border-[#1d222a] bg-[#13161b] flex items-center justify-between gap-2 shrink-0 select-none">
+        <div className="font-mono-tech text-xs tabular-nums text-[#e4e4e7] bg-[#0b0d10] border border-[#1d222a] px-2.5 py-1 rounded-md shrink-0">
           {formatSmpte(playTime)}
           <span className="text-[#5f5f6a]"> / {formatSmpte(totalDuration)}</span>
         </div>
@@ -114,14 +114,14 @@ export default function MonitorDeck({
           <button
             onClick={() => onSeek(0)}
             title="Start"
-            className="p-1.5 rounded-md hover:bg-[#1e1e23] text-[#a1a1aa] hover:text-white cursor-pointer"
+            className="p-1.5 rounded-md hover:bg-[#181c22] text-[#a1a1aa] hover:text-white cursor-pointer"
           >
             <SkipBack className="w-3.5 h-3.5" />
           </button>
           <button
             onClick={onPrevClip}
             title="Previous scene"
-            className="p-1.5 rounded-md hover:bg-[#1e1e23] text-[#a1a1aa] hover:text-white cursor-pointer"
+            className="p-1.5 rounded-md hover:bg-[#181c22] text-[#a1a1aa] hover:text-white cursor-pointer"
           >
             <ChevronLeft className="w-3.5 h-3.5" />
           </button>
@@ -129,7 +129,7 @@ export default function MonitorDeck({
             onClick={onTogglePlay}
             title="Play / Pause (Space)"
             className="px-3.5 py-1.5 rounded-full cursor-pointer flex items-center gap-1.5 text-xs font-semibold transition-colors"
-            style={{ backgroundColor: preset.accent, color: '#0d0d0f' }}
+            style={{ backgroundColor: preset.accent, color: '#0b0d10' }}
           >
             {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
             <span className="hidden sm:inline">{isPlaying ? 'Pause' : 'Play'}</span>
@@ -137,14 +137,14 @@ export default function MonitorDeck({
           <button
             onClick={onNextClip}
             title="Next scene"
-            className="p-1.5 rounded-md hover:bg-[#1e1e23] text-[#a1a1aa] hover:text-white cursor-pointer"
+            className="p-1.5 rounded-md hover:bg-[#181c22] text-[#a1a1aa] hover:text-white cursor-pointer"
           >
             <ChevronRight className="w-3.5 h-3.5" />
           </button>
           <button
             onClick={() => onSeek(totalDuration)}
             title="End"
-            className="p-1.5 rounded-md hover:bg-[#1e1e23] text-[#a1a1aa] hover:text-white cursor-pointer"
+            className="p-1.5 rounded-md hover:bg-[#181c22] text-[#a1a1aa] hover:text-white cursor-pointer"
           >
             <SkipForward className="w-3.5 h-3.5" />
           </button>
@@ -153,7 +153,7 @@ export default function MonitorDeck({
             title="Loop"
             className="hidden sm:inline-flex p-1.5 rounded-md cursor-pointer"
             style={{
-              backgroundColor: loop ? '#26262d' : 'transparent',
+              backgroundColor: loop ? '#1d222a' : 'transparent',
               color: loop ? '#f4f4f5' : '#71717a',
             }}
           >
@@ -161,7 +161,7 @@ export default function MonitorDeck({
           </button>
         </div>
 
-        <div className="hidden md:flex flex-col gap-0.5 px-2 py-1 rounded-md bg-[#0d0d0f] border border-[#26262e] shrink-0" title="Audio level">
+        <div className="hidden md:flex flex-col gap-0.5 px-2 py-1 rounded-md bg-[#0b0d10] border border-[#1d222a] shrink-0" title="Audio level">
           {[0, 1].map((ch) => (
             <div key={ch} className="flex items-center gap-[2px]">
               <span className="text-[7px] font-mono-tech text-[#5f5f6a] w-2">{ch === 0 ? 'L' : 'R'}</span>
@@ -172,7 +172,7 @@ export default function MonitorDeck({
                   <span
                     key={idx}
                     className="w-1.5 h-1.5 rounded-[1px] transition-colors duration-75"
-                    style={{ backgroundColor: lit ? color : '#1e1e23' }}
+                    style={{ backgroundColor: lit ? color : '#181c22' }}
                   />
                 );
               })}

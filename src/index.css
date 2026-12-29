@@ -1,23 +1,29 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #0d0d0f;
-  --panel: #151518;
-  --surface: #1e1e23;
-  --surface-2: #26262d;
-  --border: #2c2c34;
-  --ink: #f4f4f5;
-  --text: #f4f4f5;
-  --muted: #8e8e98;
-  --accent: #3b82f6;
-  --accent-dim: rgba(59, 130, 246, 0.14);
+  --bg: #0b0d10;
+  --panel: #13161b;
+  --surface: #181c22;
+  --surface-2: #1d222a;
+  --border: #232933;
+  --ink: #ffffff;
+  --text: #ffffff;
+  --muted: #939ba8;
+  --accent: #2363f5;
+  --accent-hover: #1b55e3;
+  --accent-soft: #5f90ff;
+  --accent-dim: rgba(35, 99, 245, 0.16);
 }
 
-/* Calm neutral dark stage behind preview monitor */
+.font-display {
+  font-family: 'Bricolage Grotesque', 'Inter', system-ui, sans-serif;
+}
+
+/* Clean slate stage behind preview monitor */
 .studio-stage-bg {
-  background-color: #0b0b0d;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-  background-size: 24px 24px;
+  background-color: #0b0d10;
+  background-image: radial-gradient(rgba(95, 144, 255, 0.09) 1px, transparent 1px);
+  background-size: 26px 26px;
 }
 
 /* Minimal modern dark sliders */
@@ -26,7 +32,7 @@ input[type='range'] {
   appearance: none;
   height: 3px;
   border-radius: 999px;
-  background: #2f2f38;
+  background: #232933;
   outline: none;
 }
 
@@ -36,8 +42,8 @@ input[type='range']::-webkit-slider-thumb {
   width: 11px;
   height: 11px;
   border-radius: 999px;
-  background: #f4f4f5;
-  border: 2px solid #0d0d0f;
+  background: #ffffff;
+  border: 2px solid #2363f5;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
   cursor: pointer;
   transition: transform 0.12s ease;

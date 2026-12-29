@@ -39,6 +39,7 @@ import MediaBin from './components/MediaBin.jsx';
 import TopMenuBar from './components/TopMenuBar.jsx';
 import MonitorDeck from './components/MonitorDeck.jsx';
 import StorySetupView from './components/StorySetupView.jsx';
+import LandingView from './components/LandingView.jsx';
 
 const KEY_STORAGE = 'aether_ai_settings_v1';
 const PROJECT_STORAGE = 'aether_project_v1';
@@ -71,7 +72,7 @@ export default function App() {
   const [future, setFuture] = useState([]);
   const [selectedIdx, setSelectedIdx] = useState(0);
   const [rightTab, setRightTab] = useState('agent'); // 'agent' | 'inspector'
-  const [workspaceStep, setWorkspaceStep] = useState('explore'); // 'story' | 'explore' | 'edit'
+  const [workspaceStep, setWorkspaceStep] = useState('home'); // 'home' | 'story' | 'explore' | 'edit'
   const editorMode = workspaceStep === 'edit';
   const setEditorMode = useCallback((on) => setWorkspaceStep(on ? 'edit' : 'explore'), []);
 
@@ -805,7 +806,7 @@ export default function App() {
 
   return (
     <div
-      className="h-dvh flex flex-col bg-[#0d0d0f] text-[#f4f4f5] overflow-hidden"
+      className="h-dvh flex flex-col bg-[#0b0d10] text-[#f4f4f5] overflow-hidden"
       style={{ '--accent': preset.accent, '--accent-dim': preset.accentDim }}
     >
       {audioUrl && <audio ref={audioRef} src={audioUrl} className="hidden" />}
@@ -846,7 +847,36 @@ export default function App() {
         onOpenExport={() => setShowExportModal(true)}
       />
 
-      {workspaceStep === 'story' ? (
+      {workspaceStep === 'home' ? (
+        <LandingView
+          onOpenStudio={() => setWorkspaceStep('story')}
+          onOpenEditor={() => setWorkspaceStep('edit')}
+          onLoadFilm={async (film) => {
+            setTitle(film.title);
+            setStyleId(film.style);
+            setScript(film.script);
+            setGenerating(true);
+            setWorkspaceStep('explore');
+            try {
+              const planned = await generateStoryboardWithAI({
+                script: film.script,
+                totalDurationSec: null,
+                style: film.style,
+                provider: aiSettings.provider,
+                apiKey: aiSettings.apiKey,
+              });
+              if (planned.length) {
+                commitShots(planned);
+                setSelectedIdx(0);
+                setPlayTime(0);
+                await hydrateMissingMedia(planned);
+              }
+            } finally {
+              setGenerating(false);
+            }
+          }}
+        />
+      ) : workspaceStep === 'story' ? (
         <StorySetupView
           title={title}
           onTitleChange={setTitle}
@@ -914,12 +944,12 @@ export default function App() {
         />
 
         {/* RIGHT: AI Editing Agent / Manual Clip Inspector */}
-        <aside className="border-t lg:border-t-0 lg:border-l border-[#26262e] bg-[#151518] text-[#f4f4f5] flex flex-col min-h-0 overflow-hidden">
-          <div className="flex border-b border-[#222229] p-1.5 gap-1 shrink-0 bg-[#121215]">
+        <aside className="border-t lg:border-t-0 lg:border-l border-[#1d222a] bg-[#13161b] text-[#f4f4f5] flex flex-col min-h-0 overflow-hidden">
+          <div className="flex border-b border-[#1a1f27] p-1.5 gap-1 shrink-0 bg-[#101318]">
             <button
               onClick={() => setRightTab('agent')}
               className={`flex-1 py-1.5 rounded-md text-xs font-medium cursor-pointer flex items-center justify-center gap-1.5 transition-colors ${
-                rightTab === 'agent' ? 'bg-[#26262d] text-[#f4f4f5]' : 'text-[#8e8e98] hover:text-[#f4f4f5]'
+                rightTab === 'agent' ? 'bg-[#1d222a] text-[#f4f4f5]' : 'text-[#8e8e98] hover:text-[#f4f4f5]'
               }`}
             >
               <Bot className="w-3.5 h-3.5" style={rightTab === 'agent' ? { color: preset.accent } : undefined} /> AI Agent
@@ -927,7 +957,7 @@ export default function App() {
             <button
               onClick={() => setRightTab('inspector')}
               className={`flex-1 py-1.5 rounded-md text-xs font-medium cursor-pointer flex items-center justify-center gap-1.5 transition-colors ${
-                rightTab === 'inspector' ? 'bg-[#26262d] text-[#f4f4f5]' : 'text-[#8e8e98] hover:text-[#f4f4f5]'
+                rightTab === 'inspector' ? 'bg-[#1d222a] text-[#f4f4f5]' : 'text-[#8e8e98] hover:text-[#f4f4f5]'
               }`}
             >
               <Sliders className="w-3.5 h-3.5" /> Inspector
@@ -956,7 +986,7 @@ export default function App() {
                       <button
                         onClick={() => handleDuplicateShot(selectedIdx)}
                         title="Duplicate clip"
-                        className="p-1 rounded hover:bg-[#1e1e23] text-[#8e8e98] hover:text-[#f4f4f5] cursor-pointer"
+                        className="p-1 rounded hover:bg-[#181c22] text-[#8e8e98] hover:text-[#f4f4f5] cursor-pointer"
                       >
                         <Copy className="w-3.5 h-3.5" />
                       </button>
@@ -999,9 +1029,9 @@ export default function App() {
                             }
                             className="py-1.5 rounded border text-[11px] font-medium flex items-center justify-center gap-1 cursor-pointer"
                             style={{
-                              backgroundColor: active ? '#f4f4f5' : '#1e1e23',
-                              borderColor: active ? '#f4f4f5' : '#2c2c34',
-                              color: active ? '#151518' : '#8e8e98',
+                              backgroundColor: active ? '#f4f4f5' : '#181c22',
+                              borderColor: active ? '#f4f4f5' : '#242a34',
+                              color: active ? '#13161b' : '#8e8e98',
                             }}
                           >
                             <Icon className="w-3 h-3" /> {label}
@@ -1022,7 +1052,7 @@ export default function App() {
                       step={0.5}
                       value={Number((activeShot.end - activeShot.start).toFixed(1))}
                       onChange={(e) => handleTrimShot(selectedIdx, e.target.value)}
-                      className="w-full rounded bg-[#1e1e23] border border-[#2c2c34] px-2 py-1.5 text-xs text-[#f4f4f5] outline-none focus:border-[#f4f4f5]"
+                      className="w-full rounded bg-[#181c22] border border-[#242a34] px-2 py-1.5 text-xs text-[#f4f4f5] outline-none focus:border-[#f4f4f5]"
                     />
                   </div>
                   <div className="space-y-1">
@@ -1034,7 +1064,7 @@ export default function App() {
                           prev.map((s, i) => (i === selectedIdx ? { ...s, transition: e.target.value } : s))
                         )
                       }
-                      className="w-full rounded bg-[#1e1e23] border border-[#2c2c34] px-2 py-1.5 text-xs text-[#f4f4f5] outline-none"
+                      className="w-full rounded bg-[#181c22] border border-[#242a34] px-2 py-1.5 text-xs text-[#f4f4f5] outline-none"
                     >
                         <option value="cut">Hard Cut</option>
                         <option value="fade">Fade</option>
@@ -1051,7 +1081,7 @@ export default function App() {
                           prev.map((s, i) => (i === selectedIdx ? { ...s, motion: e.target.value } : s))
                         )
                       }
-                      className="w-full rounded bg-[#1e1e23] border border-[#2c2c34] px-2 py-1.5 text-xs text-[#f4f4f5] outline-none"
+                      className="w-full rounded bg-[#181c22] border border-[#242a34] px-2 py-1.5 text-xs text-[#f4f4f5] outline-none"
                     >
                       <option value="zoom_in">Slow zoom in</option>
                       <option value="zoom_out">Slow zoom out</option>
@@ -1076,9 +1106,9 @@ export default function App() {
                             }
                             className="py-1 rounded border text-[10px] font-mono-tech cursor-pointer"
                             style={{
-                              borderColor: (activeShot.speed ?? 1) === sp ? '#f4f4f5' : '#2c2c34',
-                              color: (activeShot.speed ?? 1) === sp ? '#151518' : '#8e8e98',
-                              backgroundColor: (activeShot.speed ?? 1) === sp ? '#f4f4f5' : '#1e1e23',
+                              borderColor: (activeShot.speed ?? 1) === sp ? '#f4f4f5' : '#242a34',
+                              color: (activeShot.speed ?? 1) === sp ? '#13161b' : '#8e8e98',
+                              backgroundColor: (activeShot.speed ?? 1) === sp ? '#f4f4f5' : '#181c22',
                             }}
                           >
                             {sp}x
@@ -1089,7 +1119,7 @@ export default function App() {
                   )}
 
                   {/* Transform Controls */}
-                  <div className="space-y-1.5 pt-2 border-t border-[#26262e]">
+                  <div className="space-y-1.5 pt-2 border-t border-[#1d222a]">
                     <div className="flex items-center justify-between">
                       <label className="text-[10px] font-mono-tech uppercase text-[#8b8b93]">Transform</label>
                       <button
@@ -1135,7 +1165,7 @@ export default function App() {
                   </div>
 
                   {/* Color Grading */}
-                  <div className="space-y-1.5 pt-2 border-t border-[#26262e]">
+                  <div className="space-y-1.5 pt-2 border-t border-[#1d222a]">
                     <div className="flex items-center justify-between">
                       <label className="text-[10px] font-mono-tech uppercase text-[#8b8b93]">Color Grade</label>
                       <button
@@ -1196,10 +1226,10 @@ export default function App() {
                           }
                           className="py-1 rounded border text-[10px] font-medium capitalize cursor-pointer"
                           style={{
-                            borderColor: (activeShot.captionPosition || 'bottom') === pos ? '#f4f4f5' : '#2c2c34',
-                            color: (activeShot.captionPosition || 'bottom') === pos ? '#151518' : '#8e8e98',
+                            borderColor: (activeShot.captionPosition || 'bottom') === pos ? '#f4f4f5' : '#242a34',
+                            color: (activeShot.captionPosition || 'bottom') === pos ? '#13161b' : '#8e8e98',
                             backgroundColor:
-                              (activeShot.captionPosition || 'bottom') === pos ? '#f4f4f5' : '#1e1e23',
+                              (activeShot.captionPosition || 'bottom') === pos ? '#f4f4f5' : '#181c22',
                           }}
                         >
                           {pos}
@@ -1209,7 +1239,7 @@ export default function App() {
                   </div>
 
                   {/* Narration & Captions */}
-                  <div className="space-y-1.5 pt-2 border-t border-[#26262e]">
+                  <div className="space-y-1.5 pt-2 border-t border-[#1d222a]">
                     <div className="flex items-center justify-between">
                       <label className="text-[10px] font-mono-tech uppercase text-[#8b8b93]">Caption Text</label>
                       <label className="inline-flex items-center gap-1 text-[10px] text-[#a5a49d] cursor-pointer">
@@ -1233,7 +1263,7 @@ export default function App() {
                       onChange={(e) =>
                         setShots((prev) => prev.map((s, i) => (i === selectedIdx ? { ...s, text: e.target.value } : s)))
                       }
-                      className="w-full rounded bg-[#1e1e23] border border-[#2c2c34] px-2 py-1.5 text-xs text-[#f4f4f5] outline-none focus:border-[#f4f4f5] resize-none"
+                      className="w-full rounded bg-[#181c22] border border-[#242a34] px-2 py-1.5 text-xs text-[#f4f4f5] outline-none focus:border-[#f4f4f5] resize-none"
                     />
                     <input
                       value={activeShot.subtitle || ''}
@@ -1243,7 +1273,7 @@ export default function App() {
                         )
                       }
                       placeholder="Overlay badge label"
-                      className="w-full rounded bg-[#1e1e23] border border-[#2c2c34] px-2 py-1.5 text-xs text-[#f4f4f5] outline-none focus:border-[#f4f4f5]"
+                      className="w-full rounded bg-[#181c22] border border-[#242a34] px-2 py-1.5 text-xs text-[#f4f4f5] outline-none focus:border-[#f4f4f5]"
                     />
                   </div>
 
@@ -1262,7 +1292,7 @@ export default function App() {
                             )
                           );
                         }}
-                        className="w-full rounded bg-[#1e1e23] border border-[#2c2c34] px-2 py-1.5 text-xs text-[#f4f4f5] outline-none"
+                        className="w-full rounded bg-[#181c22] border border-[#242a34] px-2 py-1.5 text-xs text-[#f4f4f5] outline-none"
                       >
                         {!Object.values(KNOWN_PLACES).some((p) => p.name === activeShot.location) && (
                           <option value={activeShot.location || ''}>{activeShot.location || 'Select city...'}</option>
@@ -1277,7 +1307,7 @@ export default function App() {
                   )}
 
                   {/* Archive Search & Swap */}
-                  <div className="space-y-1.5 pt-2 border-t border-[#26262e]">
+                  <div className="space-y-1.5 pt-2 border-t border-[#1d222a]">
                     <label className="text-[11px] font-medium text-[#8e8e98]">Media source</label>
                     <div className="flex gap-1.5">
                       <input
@@ -1287,12 +1317,12 @@ export default function App() {
                             prev.map((s, i) => (i === selectedIdx ? { ...s, query: e.target.value } : s))
                           )
                         }
-                        className="flex-1 min-w-0 rounded bg-[#1e1e23] border border-[#2c2c34] px-2 py-1.5 text-xs text-[#f4f4f5] outline-none focus:border-[#f4f4f5]"
+                        className="flex-1 min-w-0 rounded bg-[#181c22] border border-[#242a34] px-2 py-1.5 text-xs text-[#f4f4f5] outline-none focus:border-[#f4f4f5]"
                       />
                       <button
                         onClick={handleRefetchActiveShot}
                         title="Search Wikimedia Commons options"
-                        className="p-1.5 rounded border border-[#2c2c34] bg-[#1e1e23] hover:bg-[#26262d] text-[#f4f4f5] cursor-pointer"
+                        className="p-1.5 rounded border border-[#242a34] bg-[#181c22] hover:bg-[#1d222a] text-[#f4f4f5] cursor-pointer"
                       >
                         <RefreshCw className={`w-3.5 h-3.5 ${fetchingMedia ? 'animate-spin' : ''}`} />
                       </button>
@@ -1313,7 +1343,7 @@ export default function App() {
                             }
                             title={c.title}
                             className={`aspect-video rounded overflow-hidden border cursor-pointer ${
-                              activeShot.imageUrl === c.imageUrl ? 'border-[#3b82f6]' : 'border-[#2c2c34]'
+                              activeShot.imageUrl === c.imageUrl ? 'border-[#3b82f6]' : 'border-[#242a34]'
                             }`}
                           >
                             <img src={c.imageUrl} alt={c.title} className="w-full h-full object-cover" />
@@ -1371,7 +1401,7 @@ export default function App() {
       {/* Export Modal */}
       {showExportModal && (
         <div className="fixed inset-0 z-50 bg-black/45 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="w-full max-w-md rounded-xl bg-[#151518] text-[#f4f4f5] border border-[#2c2c34] p-5 space-y-4 shadow-2xl">
+          <div className="w-full max-w-md rounded-xl bg-[#13161b] text-[#f4f4f5] border border-[#242a34] p-5 space-y-4 shadow-2xl">
             <div className="flex items-center justify-between">
               <h3 className="font-semibold text-sm">Export Documentary</h3>
               {!exporting && (
@@ -1381,7 +1411,7 @@ export default function App() {
               )}
             </div>
 
-            <div className="p-3.5 rounded-lg bg-[#0d0d0f] border border-[#26262e] space-y-3">
+            <div className="p-3.5 rounded-lg bg-[#0b0d10] border border-[#1d222a] space-y-3">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2 text-xs font-medium">
                   <Video className="w-4 h-4 text-[#3b82f6]" /> Render Video (.webm)
@@ -1390,7 +1420,7 @@ export default function App() {
                   value={exportRes}
                   disabled={exporting}
                   onChange={(e) => setExportRes(e.target.value)}
-                  className="rounded bg-[#151518] border border-[#2c2c34] px-2 py-1 text-[11px] text-[#f4f4f5] outline-none"
+                  className="rounded bg-[#13161b] border border-[#242a34] px-2 py-1 text-[11px] text-[#f4f4f5] outline-none"
                 >
                   <option value="720p">720p ({aspectRatio})</option>
                   <option value="1080p">1080p ({aspectRatio})</option>
@@ -1403,7 +1433,7 @@ export default function App() {
 
               {exporting ? (
                 <div className="space-y-2">
-                  <div className="w-full h-2 rounded-full bg-[#26262e] overflow-hidden">
+                  <div className="w-full h-2 rounded-full bg-[#1d222a] overflow-hidden">
                     <div
                       className="h-full transition-all duration-150 bg-[#3b82f6]"
                       style={{ width: `${exportProgress.percent}%` }}
@@ -1436,7 +1466,7 @@ export default function App() {
                   downloadFile(buildCreditsText({ title, shots }), 'credits.txt', 'text/plain');
                   notify('Downloaded credits.txt');
                 }}
-                className="py-2 rounded-lg border border-[#2c2c34] bg-[#1e1e23] hover:bg-[#26262d] text-xs font-medium flex items-center justify-center gap-1.5 cursor-pointer"
+                className="py-2 rounded-lg border border-[#242a34] bg-[#181c22] hover:bg-[#1d222a] text-xs font-medium flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <FileText className="w-3.5 h-3.5" /> credits.txt
               </button>
@@ -1449,7 +1479,7 @@ export default function App() {
                   );
                   notify('Exported project.json');
                 }}
-                className="py-2 rounded-lg border border-[#2c2c34] bg-[#1e1e23] hover:bg-[#26262d] text-xs font-medium flex items-center justify-center gap-1.5 cursor-pointer"
+                className="py-2 rounded-lg border border-[#242a34] bg-[#181c22] hover:bg-[#1d222a] text-xs font-medium flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <Download className="w-3.5 h-3.5" /> project.json
               </button>
@@ -1461,7 +1491,7 @@ export default function App() {
       {/* Settings Modal (BYO API Key) */}
       {showSettings && (
         <div className="fixed inset-0 z-50 bg-black/45 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="w-full max-w-md rounded-xl bg-[#151518] text-[#f4f4f5] border border-[#2c2c34] p-5 space-y-4 shadow-2xl">
+          <div className="w-full max-w-md rounded-xl bg-[#13161b] text-[#f4f4f5] border border-[#242a34] p-5 space-y-4 shadow-2xl">
             <div className="flex items-center justify-between">
               <h3 className="font-semibold text-sm">AI Engine Settings</h3>
               <button onClick={() => setShowSettings(false)} className="text-[#8e8e98] hover:text-[#f4f4f5] cursor-pointer">
@@ -1469,7 +1499,7 @@ export default function App() {
               </button>
             </div>
             <p className="text-xs text-[#8e8e98] leading-relaxed">
-              Your API key stays strictly in your browser&apos;s <code className="text-[#f4f4f5] bg-[#1e1e23] px-1 rounded">localStorage</code>.
+              Your API key stays strictly in your browser&apos;s <code className="text-[#f4f4f5] bg-[#181c22] px-1 rounded">localStorage</code>.
             </p>
             <div className="space-y-3">
               <div>
@@ -1477,7 +1507,7 @@ export default function App() {
                 <select
                   value={aiSettings.provider}
                   onChange={(e) => setAiSettings((s) => ({ ...s, provider: e.target.value }))}
-                  className="w-full rounded-lg bg-[#1e1e23] border border-[#2c2c34] px-3 py-2 text-xs text-[#f4f4f5] outline-none"
+                  className="w-full rounded-lg bg-[#181c22] border border-[#242a34] px-3 py-2 text-xs text-[#f4f4f5] outline-none"
                 >
                   <option value="local">Local Smart Planner (free · no key)</option>
                   <option value="groq">Groq (Llama 3.3 70B)</option>
@@ -1492,7 +1522,7 @@ export default function App() {
                     value={aiSettings.apiKey}
                     onChange={(e) => setAiSettings((s) => ({ ...s, apiKey: e.target.value }))}
                     placeholder="Paste your API key..."
-                    className="w-full rounded-lg bg-[#1e1e23] border border-[#2c2c34] px-3 py-2 text-xs text-[#f4f4f5] outline-none focus:border-[#f4f4f5]"
+                    className="w-full rounded-lg bg-[#181c22] border border-[#242a34] px-3 py-2 text-xs text-[#f4f4f5] outline-none focus:border-[#f4f4f5]"
                   />
                 </div>
               )}
@@ -1500,7 +1530,7 @@ export default function App() {
             <div className="flex justify-end">
               <button
                 onClick={() => setShowSettings(false)}
-                className="px-4 py-1.5 rounded-lg text-xs font-semibold cursor-pointer bg-[#f4f4f5] text-[#151518]"
+                className="px-4 py-1.5 rounded-lg text-xs font-semibold cursor-pointer bg-[#f4f4f5] text-[#13161b]"
               >
                 Save
               </button>
@@ -1511,7 +1541,7 @@ export default function App() {
 
       {/* Toast */}
       {toast && (
-        <div className="fixed top-12 left-1/2 -translate-x-1/2 z-50 px-3.5 py-1.5 rounded-full bg-[#f4f4f5] text-[#151518] text-xs flex items-center gap-1.5 shadow-lg">
+        <div className="fixed top-12 left-1/2 -translate-x-1/2 z-50 px-3.5 py-1.5 rounded-full bg-[#f4f4f5] text-[#13161b] text-xs flex items-center gap-1.5 shadow-lg">
           <Check className="w-3.5 h-3.5 text-[#ff5a26]" /> {toast}
         </div>
       )}

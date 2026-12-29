@@ -63,8 +63,8 @@ export default function AiAgentPanel({
             key={msg.id}
             className={`rounded-xl px-3 py-2 text-xs leading-snug ${
               msg.role === 'user'
-                ? 'bg-[#26262d] text-[#f4f4f5] ml-5'
-                : 'bg-[#1e1e23] text-[#e4e4e7] mr-3 border border-[#2c2c34]'
+                ? 'bg-[#1d222a] text-[#f4f4f5] ml-5'
+                : 'bg-[#181c22] text-[#e4e4e7] mr-3 border border-[#242a34]'
             }`}
           >
             <p>{msg.text}</p>
@@ -73,7 +73,7 @@ export default function AiAgentPanel({
                 {msg.actions.map((line, i) => (
                   <span
                     key={i}
-                    className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-[#151518] text-[10px] text-[#c4c4cc]"
+                    className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-[#13161b] text-[10px] text-[#c4c4cc]"
                   >
                     <Check className="w-2.5 h-2.5 shrink-0" style={{ color: preset.accent }} />
                     {line}
@@ -84,7 +84,7 @@ export default function AiAgentPanel({
           </div>
         ))}
         {busy && (
-          <div className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-[#1e1e23] border border-[#2c2c34] text-xs text-[#a1a1aa]">
+          <div className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-[#181c22] border border-[#242a34] text-xs text-[#a1a1aa]">
             <Loader2 className="w-3 h-3 animate-spin" style={{ color: preset.accent }} />
             Applying...
           </div>
@@ -98,7 +98,7 @@ export default function AiAgentPanel({
             key={chip.label}
             onClick={() => onSendCommand(chip.cmd)}
             disabled={busy}
-            className="text-[10.5px] px-2.5 py-1 rounded-full bg-[#1e1e23] border border-[#2c2c34] hover:border-[#4a4a55] text-[#d4d4dc] cursor-pointer disabled:opacity-40 transition-colors"
+            className="text-[10.5px] px-2.5 py-1 rounded-full bg-[#181c22] border border-[#242a34] hover:border-[#4a4a55] text-[#d4d4dc] cursor-pointer disabled:opacity-40 transition-colors"
           >
             {chip.label}
           </button>
@@ -107,7 +107,7 @@ export default function AiAgentPanel({
 
       <form
         onSubmit={handleSubmit}
-        className="flex items-center gap-1.5 p-1 rounded-full bg-[#0d0d0f] border border-[#2c2c34] focus-within:border-[#4a4a55] transition-colors"
+        className="flex items-center gap-1.5 p-1 rounded-full bg-[#0b0d10] border border-[#242a34] focus-within:border-[#4a4a55] transition-colors"
       >
         <input
           value={input}
@@ -118,7 +118,7 @@ export default function AiAgentPanel({
         <button
           type="submit"
           disabled={busy || !input.trim()}
-          className="w-7 h-7 rounded-full flex items-center justify-center cursor-pointer shrink-0 disabled:opacity-30 bg-[#f4f4f5] text-[#0d0d0f] hover:bg-white transition-colors"
+          className="w-7 h-7 rounded-full flex items-center justify-center cursor-pointer shrink-0 disabled:opacity-30 bg-[#f4f4f5] text-[#0b0d10] hover:bg-white transition-colors"
         >
           <ArrowUp className="w-3.5 h-3.5 stroke-[2.5]" />
         </button>

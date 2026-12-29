@@ -77,9 +77,9 @@ export default function MediaBin({
   const activeTabMeta = tabs.find((t) => t.id === tab) || tabs[0];
 
   return (
-    <aside className="hidden lg:flex border-r border-[#26262e] min-h-0 overflow-hidden bg-[#151518] text-[#f4f4f5]">
+    <aside className="hidden lg:flex border-r border-[#1d222a] min-h-0 overflow-hidden bg-[#13161b] text-[#f4f4f5]">
       {/* Slim Vertical Tool Rail */}
-      <div className="w-12 border-r border-[#222229] bg-[#111114] flex flex-col items-center py-2 gap-1 shrink-0">
+      <div className="w-12 border-r border-[#1a1f27] bg-[#111114] flex flex-col items-center py-2 gap-1 shrink-0">
         {tabs.map(({ id, label, Icon }) => {
           const active = tab === id;
           return (
@@ -88,7 +88,7 @@ export default function MediaBin({
               onClick={() => setTab(id)}
               title={label}
               className={`w-9 h-9 rounded-lg flex items-center justify-center cursor-pointer transition-colors ${
-                active ? 'bg-[#26262d] text-[#f4f4f5]' : 'text-[#71717a] hover:text-[#e4e4e7] hover:bg-[#1a1a1f]'
+                active ? 'bg-[#1d222a] text-[#f4f4f5]' : 'text-[#71717a] hover:text-[#e4e4e7] hover:bg-[#1a1a1f]'
               }`}
               style={active ? { color: preset.accent } : undefined}
             >
@@ -100,7 +100,7 @@ export default function MediaBin({
 
       {/* Drawer */}
       <div className="flex-1 flex flex-col min-w-0 min-h-0 overflow-hidden">
-        <div className="h-8 px-3 border-b border-[#222229] bg-[#121215] flex items-center justify-between text-[11px] shrink-0">
+        <div className="h-8 px-3 border-b border-[#1a1f27] bg-[#101318] flex items-center justify-between text-[11px] shrink-0">
           <span className="font-medium text-[#e4e4e7]">{activeTabMeta.label}</span>
           <span className="font-mono-tech text-[10px] text-[#71717a]">
             {tab === 'chapters' ? shots.length : tab === 'media' ? mediaItems.length : ''}
@@ -117,11 +117,11 @@ export default function MediaBin({
                     key={s.id}
                     onClick={() => onSelectShot(idx)}
                     className={`w-full text-left p-2 rounded-lg border transition-colors cursor-pointer flex gap-2.5 items-center ${
-                      active ? 'bg-[#1e1e23]' : 'bg-[#121215] border-[#222229] hover:border-[#34343f]'
+                      active ? 'bg-[#181c22]' : 'bg-[#101318] border-[#1a1f27] hover:border-[#34343f]'
                     }`}
                     style={active ? { borderColor: preset.accent } : undefined}
                   >
-                    <div className="w-14 aspect-video rounded overflow-hidden bg-[#0d0d0f] shrink-0 flex items-center justify-center">
+                    <div className="w-14 aspect-video rounded overflow-hidden bg-[#0b0d10] shrink-0 flex items-center justify-center">
                       {s.type === 'photo' && s.imageUrl ? (
                         <img src={s.imageUrl} alt="" className="w-full h-full object-cover" />
                       ) : s.type === 'map' ? (
@@ -147,7 +147,7 @@ export default function MediaBin({
 
           {tab === 'media' && (
             <>
-              <label className="w-full py-2.5 px-3 rounded-lg bg-[#1e1e23] hover:bg-[#26262d] border border-dashed border-[#3a3a45] hover:border-[#60a5fa] flex items-center justify-center gap-2 cursor-pointer transition-colors">
+              <label className="w-full py-2.5 px-3 rounded-lg bg-[#181c22] hover:bg-[#1d222a] border border-dashed border-[#3a3a45] hover:border-[#60a5fa] flex items-center justify-center gap-2 cursor-pointer transition-colors">
                 <Upload className="w-3.5 h-3.5 text-[#e4e4e7]" />
                 <span className="text-xs font-medium text-[#e4e4e7]">Import local media</span>
                 <input
@@ -181,7 +181,7 @@ export default function MediaBin({
                         }
                       }}
                       title={item.name}
-                      className="group relative aspect-video rounded-lg overflow-hidden border border-[#2c2c34] hover:border-[#60a5fa] bg-[#0d0d0f] cursor-pointer"
+                      className="group relative aspect-video rounded-lg overflow-hidden border border-[#242a34] hover:border-[#60a5fa] bg-[#0b0d10] cursor-pointer"
                     >
                       {item.kind === 'image' && <img src={item.url} alt="" className="w-full h-full object-cover" />}
                       {item.kind === 'video' && (
@@ -204,7 +204,7 @@ export default function MediaBin({
 
               <form
                 onSubmit={handleSearchArchive}
-                className="flex items-center gap-1 p-1 rounded-lg bg-[#0d0d0f] border border-[#2c2c34] focus-within:border-[#4a4a55]"
+                className="flex items-center gap-1 p-1 rounded-lg bg-[#0b0d10] border border-[#242a34] focus-within:border-[#4a4a55]"
               >
                 <input
                   value={searchQ}
@@ -212,7 +212,7 @@ export default function MediaBin({
                   placeholder="Search Wikimedia Commons..."
                   className="flex-1 min-w-0 bg-transparent px-2 py-1 text-xs text-[#f4f4f5] outline-none placeholder:text-[#5f5f6a]"
                 />
-                <button type="submit" className="w-6 h-6 rounded flex items-center justify-center hover:bg-[#1e1e23] cursor-pointer">
+                <button type="submit" className="w-6 h-6 rounded flex items-center justify-center hover:bg-[#181c22] cursor-pointer">
                   {searching ? <Loader2 className="w-3 h-3 animate-spin" /> : <Search className="w-3 h-3 text-[#8e8e98]" />}
                 </button>
               </form>
@@ -234,7 +234,7 @@ export default function MediaBin({
                         })
                       }
                       title={res.title}
-                      className="group relative aspect-video rounded-lg overflow-hidden border border-[#2c2c34] hover:border-[#60a5fa] cursor-pointer"
+                      className="group relative aspect-video rounded-lg overflow-hidden border border-[#242a34] hover:border-[#60a5fa] cursor-pointer"
                     >
                       <img src={res.imageUrl} alt="" className="w-full h-full object-cover" />
                       <div className="absolute top-1 right-1 w-4 h-4 rounded-full bg-black/75 hidden group-hover:flex items-center justify-center">
@@ -262,7 +262,7 @@ export default function MediaBin({
                       credit: 'Aether',
                     })
                   }
-                  className="aspect-video p-2 rounded-lg bg-[#0d0d0f] border border-[#2c2c34] hover:border-[#4a4a55] flex flex-col items-center justify-center text-center cursor-pointer transition-colors"
+                  className="aspect-video p-2 rounded-lg bg-[#0b0d10] border border-[#242a34] hover:border-[#4a4a55] flex flex-col items-center justify-center text-center cursor-pointer transition-colors"
                 >
                   <span className="text-[10px] font-medium text-[#8e8e98]">{tpl.label}</span>
                   <span className="text-xs font-medium text-[#f4f4f5] mt-0.5 truncate max-w-full">{tpl.text}</span>
@@ -278,7 +278,7 @@ export default function MediaBin({
                   <button
                     key={look.id}
                     onClick={() => onApplyLook(look.grade)}
-                    className="p-1.5 rounded-lg bg-[#0d0d0f] border border-[#2c2c34] hover:border-[#4a4a55] text-center cursor-pointer transition-colors"
+                    className="p-1.5 rounded-lg bg-[#0b0d10] border border-[#242a34] hover:border-[#4a4a55] text-center cursor-pointer transition-colors"
                   >
                     <div
                       className="w-full h-9 rounded-md mb-1"
@@ -293,7 +293,7 @@ export default function MediaBin({
               </div>
               <button
                 onClick={() => onApplyLookAll(LOOK_PRESETS[1].grade)}
-                className="w-full py-1.5 rounded-lg bg-[#1e1e23] hover:bg-[#26262d] border border-[#2c2c34] text-xs font-medium text-[#e4e4e7] cursor-pointer"
+                className="w-full py-1.5 rounded-lg bg-[#181c22] hover:bg-[#1d222a] border border-[#242a34] text-xs font-medium text-[#e4e4e7] cursor-pointer"
               >
                 Apply Noir to all clips
               </button>
@@ -306,7 +306,7 @@ export default function MediaBin({
                 value={script}
                 onChange={(e) => onScriptChange(e.target.value)}
                 placeholder="Paste script..."
-                className="flex-1 min-h-[160px] w-full rounded-lg bg-[#0d0d0f] border border-[#2c2c34] p-2.5 text-xs text-[#f4f4f5] leading-relaxed outline-none focus:border-[#4a4a55] resize-none"
+                className="flex-1 min-h-[160px] w-full rounded-lg bg-[#0b0d10] border border-[#242a34] p-2.5 text-xs text-[#f4f4f5] leading-relaxed outline-none focus:border-[#4a4a55] resize-none"
               />
               <label className="flex items-center justify-center gap-2 py-2 rounded-lg border border-dashed border-[#3a3a45] hover:border-[#60a5fa] text-xs text-[#b4b4bd] cursor-pointer">
                 <Upload className="w-3.5 h-3.5" />
@@ -317,7 +317,7 @@ export default function MediaBin({
                 onClick={onGenerate}
                 disabled={generating}
                 className="w-full py-2 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-60"
-                style={{ backgroundColor: preset.accent, color: '#0d0d0f' }}
+                style={{ backgroundColor: preset.accent, color: '#0b0d10' }}
               >
                 {generating ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Wand2 className="w-3.5 h-3.5" />}
                 {generating ? 'Planning...' : 'Regenerate story'}
