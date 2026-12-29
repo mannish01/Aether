@@ -1,0 +1,14 @@
+[package]
+name = "aether-app"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+aether-core = { path = "../aether-core" }
+aether-ai = { path = "../aether-ai" }
+aether-audio = { path = "../aether-audio" }
+aether-media = { path = "../aether-media" }
+aether-render = { path = "../aether-render" }
+serde.workspace = true
+serde_json.workspace = true
+anyhow.workspace = true

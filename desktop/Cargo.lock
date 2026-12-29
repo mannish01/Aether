@@ -3,9 +3,41 @@
 version = 4
 
 [[package]]
+name = "aether-ai"
+version = "0.1.0"
+dependencies = [
+ "aether-core",
+ "anyhow",
+ "serde",
+]
+
+[[package]]
+name = "aether-app"
+version = "0.1.0"
+dependencies = [
+ "aether-ai",
+ "aether-audio",
+ "aether-core",
+ "aether-media",
+ "aether-render",
+ "anyhow",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "aether-audio"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+]
+
+[[package]]
 name = "aether-cli"
 version = "0.1.0"
 dependencies = [
+ "aether-ai",
+ "aether-audio",
  "aether-core",
  "aether-media",
  "aether-render",

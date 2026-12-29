@@ -4,6 +4,9 @@ members = [
     "crates/aether-core",
     "crates/aether-media",
     "crates/aether-render",
+    "crates/aether-ai",
+    "crates/aether-audio",
+    "crates/aether-app",
     "crates/aether-cli",
 ]
 

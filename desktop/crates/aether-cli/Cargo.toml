@@ -5,6 +5,8 @@ edition.workspace = true
 
 [dependencies]
 aether-core = { path = "../aether-core" }
+aether-ai = { path = "../aether-ai" }
+aether-audio = { path = "../aether-audio" }
 aether-media = { path = "../aether-media" }
 aether-render = { path = "../aether-render" }
 serde_json.workspace = true
