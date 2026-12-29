@@ -21,6 +21,9 @@ import Navbar3D from './components/Navbar3D.jsx';
 import PinButton from './components/ui/PinButton.jsx';
 import MorphText from './components/ui/MorphText.jsx';
 import ScrollFillText from './components/ui/ScrollFillText.jsx';
+import DeskComputer from './components/pinui/DeskComputer.jsx';
+import ThinkingTimeline from './components/pinui/ThinkingTimeline.jsx';
+import OdometerNumber from './components/pinui/OdometerNumber.jsx';
 
 function detectOS() {
   if (typeof navigator === 'undefined') return 'linux';
@@ -329,6 +332,10 @@ export default function App() {
                 </div>
               ))}
             </div>
+            {/* Pin UI Thinking Timeline */}
+            <div className="pt-8 max-w-3xl mx-auto">
+              <ThinkingTimeline />
+            </div>
           </div>
         </section>
 
@@ -384,7 +391,15 @@ export default function App() {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {/* Pin UI Desk Computer Interactive Showcase */}
+            <DeskComputer
+              onSelectOs={(osName) => {
+                setJoined(false);
+                setModalPlatform(osName);
+              }}
+            />
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-6">
               {PLATFORMS.map((p) => {
                 const isUserOs = p.id === os;
                 return (
@@ -480,9 +495,10 @@ export default function App() {
                     </div>
 
                     <div className="flex items-baseline gap-1">
-                      <span className="font-display text-5xl font-bold text-white">
-                        ${annual ? plan.annual : plan.monthly}
-                      </span>
+                      <OdometerNumber
+                        value={annual ? plan.annual : plan.monthly}
+                        className="text-5xl font-bold text-white"
+                      />
                       <span className="text-sm text-[#8a99b5]">/mo</span>
                     </div>
 
