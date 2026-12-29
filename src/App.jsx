@@ -24,6 +24,10 @@ import ScrollFillText from './components/ui/ScrollFillText.jsx';
 import DeskComputer from './components/pinui/DeskComputer.jsx';
 import ThinkingTimeline from './components/pinui/ThinkingTimeline.jsx';
 import OdometerNumber from './components/pinui/OdometerNumber.jsx';
+import PromptDemo from './components/pinui/PromptDemo.jsx';
+import PixiHeroField from './components/PixiHeroField.jsx';
+import FaqSection from './components/FaqSection.jsx';
+import PixelLogo from './components/ui/PixelLogo.jsx';
 
 function detectOS() {
   if (typeof navigator === 'undefined') return 'linux';
@@ -241,9 +245,10 @@ export default function App() {
 
       {/* ONE CONTINUOUS SCROLLING JOURNEY */}
       <main id="top" className="relative z-10">
-        {/* 1. HERO */}
-        <section className="min-h-[100svh] flex flex-col items-center justify-center text-center px-5 pt-24 pb-16">
-          <div className="max-w-4xl mx-auto space-y-7">
+        {/* 1. HERO with subtle interactive PixiJS constellation background */}
+        <section className="relative min-h-[100svh] flex flex-col items-center justify-center text-center px-5 pt-24 pb-16 overflow-hidden">
+          <PixiHeroField />
+          <div className="relative z-10 max-w-4xl mx-auto space-y-7">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#101624]/80 border border-[#2363f5]/40 backdrop-blur-md text-xs text-[#9fbeff]">
               <Sparkles className="w-3.5 h-3.5 text-[#5f90ff]" />
               <span>Agentic Desktop Editor · macOS, Windows &amp; Linux</span>
@@ -374,6 +379,19 @@ export default function App() {
                   </div>
                 </div>
               ))}
+            </div>
+
+            {/* Interactive Prompt-to-Shot Demo */}
+            <div className="pt-10 max-w-4xl mx-auto space-y-4">
+              <div className="text-center space-y-1">
+                <h3 className="font-display text-xl sm:text-2xl font-semibold text-white">
+                  Edit any shot with a sentence
+                </h3>
+                <p className="text-xs sm:text-sm text-[#99a7c2]">
+                  Click a prompt below to watch a single shot transform while the rest of your film stays untouched.
+                </p>
+              </div>
+              <PromptDemo />
             </div>
           </div>
         </section>
@@ -530,7 +548,10 @@ export default function App() {
           </div>
         </section>
 
-        {/* 7. CLOSING CTA */}
+        {/* 7. FAQ */}
+        <FaqSection />
+
+        {/* 8. CLOSING CTA */}
         <section className="py-24 px-5">
           <div className="max-w-4xl mx-auto text-center p-10 sm:p-16 rounded-3xl bg-gradient-to-b from-[#11192c]/90 to-[#0a0e17]/90 border border-[#2363f5]/35 backdrop-blur-xl space-y-6">
             <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight">
@@ -553,18 +574,35 @@ export default function App() {
         </section>
 
         {/* FOOTER */}
-        <footer className="border-t border-white/[0.07] py-10 px-5">
-          <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#73829e]">
-            <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-[#2363f5]" />
-              <span className="font-display font-semibold text-white">aether</span>
-              <span>· Agentic documentary studio</span>
+        <footer className="border-t border-white/[0.08] py-12 px-5 bg-[#05070b]">
+          <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+            <div className="space-y-2">
+              <div className="flex items-center gap-2.5">
+                <PixelLogo size={24} />
+                <span className="font-display font-bold text-white text-sm tracking-tight">aether</span>
+              </div>
+              <p className="text-xs text-[#73829e] max-w-xs">
+                Local-first agentic documentary editor for macOS, Windows, and Linux.
+              </p>
             </div>
-            <div className="flex items-center gap-6">
+
+            <div className="flex flex-wrap items-center gap-6 text-xs text-[#9cb0d1]">
               <a href="#features" className="hover:text-white transition-colors">Features</a>
               <a href="#showcase" className="hover:text-white transition-colors">Showcase</a>
-              <a href="#download" className="hover:text-white transition-colors">Download</a>
+              <a href="#download" className="hover:text-white transition-colors">Desktop App</a>
               <a href="#pricing" className="hover:text-white transition-colors">Pricing</a>
+              <a href="#faq" className="hover:text-white transition-colors">FAQ</a>
+            </div>
+          </div>
+
+          <div className="max-w-6xl mx-auto mt-8 pt-6 border-t border-white/[0.06] flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-[#5e6e8b]">
+            <span>© {new Date().getFullYear()} Aether. All rights reserved.</span>
+            <div className="flex items-center gap-3 font-mono-tech">
+              <span>macOS</span>
+              <span>·</span>
+              <span>Windows</span>
+              <span>·</span>
+              <span>Linux</span>
             </div>
           </div>
         </footer>
