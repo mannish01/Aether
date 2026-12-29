@@ -57,12 +57,17 @@ input[type='range']::-webkit-slider-thumb:hover {
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--text);
+  background: #07090d;
+  color: #ffffff;
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   min-height: 100dvh;
+  overflow-x: hidden;
 }
 
 .font-serif-display {
