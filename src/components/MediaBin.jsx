@@ -142,18 +142,18 @@ export default function MediaBin({
                       }
                     }}
                     title={item.name}
-                    className="group relative aspect-video rounded-lg overflow-hidden border border-white/[0.07] hover:border-[var(--accent)] bg-[#14141b] cursor-pointer"
+                    className="group relative aspect-video rounded-lg overflow-hidden border border-[#cfc8ba] hover:border-[#1a1a1a] bg-[#e9e4db] cursor-pointer"
                   >
                     {item.kind === 'image' && (
                       <img src={item.url} alt="" className="w-full h-full object-cover" />
                     )}
                     {item.kind === 'video' && (
-                      <div className="w-full h-full flex items-center justify-center bg-[#151d28] text-[#9fb3c8]">
+                      <div className="w-full h-full flex items-center justify-center bg-[#dbeafe] text-[#1e3a8a]">
                         <Video className="w-4 h-4" />
                       </div>
                     )}
                     {item.kind === 'audio' && (
-                      <div className="w-full h-full flex items-center justify-center bg-[#11211b] text-emerald-300">
+                      <div className="w-full h-full flex items-center justify-center bg-[#dcfce7] text-[#14532d]">
                         <Music className="w-4 h-4" />
                       </div>
                     )}
@@ -201,7 +201,7 @@ export default function MediaBin({
                       })
                     }
                     title={res.title}
-                    className="group relative aspect-video rounded-lg overflow-hidden border border-white/[0.07] hover:border-[var(--accent)] cursor-pointer"
+                    className="group relative aspect-video rounded-lg overflow-hidden border border-[#cfc8ba] hover:border-[#1a1a1a] cursor-pointer"
                   >
                     <img src={res.imageUrl} alt="" className="w-full h-full object-cover" />
                     <div className="absolute top-1 right-1 w-4 h-4 rounded-full bg-black/75 hidden group-hover:flex items-center justify-center">
@@ -222,14 +222,14 @@ export default function MediaBin({
                 <button
                   key={s.id}
                   onClick={() => onSelectShot(idx)}
-                  className="relative aspect-video rounded-lg overflow-hidden border transition-all cursor-pointer bg-[#14141a]"
-                  style={{ borderColor: active ? preset.accent : 'rgba(255,255,255,0.08)' }}
+                  className="relative aspect-video rounded-lg overflow-hidden border transition-all cursor-pointer bg-[#e9e4db]"
+                  style={{ borderColor: active ? '#d9461e' : '#cfc8ba' }}
                 >
                   {s.type === 'photo' && s.imageUrl ? (
                     <img src={s.imageUrl} alt="" className="w-full h-full object-cover" />
                   ) : (
-                    <div className="w-full h-full flex items-center justify-center text-[10px] font-mono-tech text-[#8f8f9b] uppercase">
-                      {s.type === 'title_card' ? 'Title' : s.type}
+                    <div className="w-full h-full flex items-center justify-center text-[10px] font-medium text-[#5f5a52]">
+                      {s.type === 'title_card' ? 'Title' : s.type === 'map' ? 'Map' : s.type}
                     </div>
                   )}
                   <div className="absolute inset-x-0 bottom-0 px-1.5 py-0.5 bg-gradient-to-t from-black/90 to-transparent flex items-center justify-between text-[9px] font-mono-tech">
@@ -259,12 +259,12 @@ export default function MediaBin({
                     credit: 'Aether',
                   })
                 }
-                className="aspect-video p-2 rounded-xl bg-gradient-to-b from-[#1a1a22] to-[#101015] border border-white/[0.07] hover:border-[var(--accent)] flex flex-col items-center justify-center text-center cursor-pointer transition-colors"
+                className="aspect-video p-2 rounded-lg bg-[#f2efe9] border border-[#cfc8ba] hover:border-[#1a1a1a] flex flex-col items-center justify-center text-center cursor-pointer transition-colors"
               >
-                <span className="text-[8px] font-mono-tech uppercase tracking-widest opacity-80" style={{ color: preset.accent }}>
+                <span className="text-[10px] font-medium text-[#5f5a52]">
                   {tpl.label}
                 </span>
-                <span className="text-[11px] font-serif-display text-white mt-0.5 truncate max-w-full">
+                <span className="text-xs font-semibold text-[#1a1a1a] mt-0.5 truncate max-w-full">
                   {tpl.text}
                 </span>
               </button>
@@ -279,24 +279,24 @@ export default function MediaBin({
                 <button
                   key={look.id}
                   onClick={() => onApplyLook(look.grade)}
-                  className="p-1.5 rounded-xl bg-[#14141a] border border-white/[0.07] hover:border-[var(--accent)] text-center cursor-pointer transition-colors"
+                  className="p-1.5 rounded-lg bg-[#f2efe9] border border-[#cfc8ba] hover:border-[#1a1a1a] text-center cursor-pointer transition-colors"
                 >
                   <div
-                    className="w-full h-9 rounded-lg mb-1"
+                    className="w-full h-9 rounded-md mb-1"
                     style={{
-                      background: 'linear-gradient(135deg, #e8b931 0%, #3b5166 55%, #0e0e14 100%)',
+                      background: 'linear-gradient(135deg, #d97706 0%, #2563eb 55%, #18181b 100%)',
                       filter: `brightness(${look.grade.brightness}%) contrast(${look.grade.contrast}%) saturate(${look.grade.saturation}%) sepia(${look.grade.sepia}%) hue-rotate(${look.grade.hue}deg)`,
                     }}
                   />
-                  <span className="text-[10px] text-[#d4d3da] font-medium">{look.label}</span>
+                  <span className="text-[11px] text-[#1a1a1a] font-medium">{look.label}</span>
                 </button>
               ))}
             </div>
             <button
               onClick={() => onApplyLookAll(LOOK_PRESETS[1].grade)}
-              className="w-full py-1.5 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] text-[10px] font-medium text-[#d4d3da] cursor-pointer"
+              className="w-full py-1.5 rounded-lg bg-[#e9e4db] hover:bg-[#ded8cc] border border-[#cfc8ba] text-xs font-medium text-[#1a1a1a] cursor-pointer"
             >
-              Noir all clips
+              Apply Noir to all clips
             </button>
           </div>
         )}
@@ -307,18 +307,17 @@ export default function MediaBin({
               value={script}
               onChange={(e) => onScriptChange(e.target.value)}
               placeholder="Paste script..."
-              className="flex-1 min-h-[160px] w-full rounded-xl bg-[#14141a] border border-white/[0.07] p-2.5 text-xs leading-relaxed outline-none focus:border-[var(--accent)] resize-none"
+              className="flex-1 min-h-[160px] w-full rounded-lg bg-[#f2efe9] border border-[#cfc8ba] p-2.5 text-xs text-[#1a1a1a] leading-relaxed outline-none focus:border-[#1a1a1a] resize-none"
             />
-            <label className="flex items-center justify-center gap-2 py-2 rounded-xl border border-dashed border-white/[0.14] hover:border-[var(--accent)] text-[11px] text-[#c7c6ce] cursor-pointer">
+            <label className="flex items-center justify-center gap-2 py-2 rounded-lg border border-dashed border-[#b6ae9f] hover:border-[#1a1a1a] text-xs text-[#5f5a52] cursor-pointer">
               <Upload className="w-3.5 h-3.5" />
-              {audioUrl ? `VO ${audioDuration?.toFixed(1) || ''}s` : 'Upload VO'}
+              {audioUrl ? `VO ${audioDuration?.toFixed(1) || ''}s` : 'Upload voice-over'}
               <input type="file" accept="audio/*" onChange={onAudioUpload} className="hidden" />
             </label>
             <button
               onClick={onGenerate}
               disabled={generating}
-              className="w-full py-2 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-60"
-              style={{ backgroundColor: preset.accent, color: '#070709' }}
+              className="w-full py-2 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-60 bg-[#1a1a1a] text-[#faf8f4] hover:bg-[#d9461e] transition-colors"
             >
               {generating ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Wand2 className="w-3.5 h-3.5" />}
               {generating ? 'Planning...' : 'Generate'}

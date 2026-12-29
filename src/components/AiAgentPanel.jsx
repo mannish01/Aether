@@ -86,8 +86,8 @@ export default function AiAgentPanel({
           </div>
         ))}
         {busy && (
-          <div className="inline-flex items-center gap-2 px-3 py-2 rounded-2xl bg-[#14141a] border border-white/[0.06] text-[11px] text-[#9a9aa6]">
-            <Loader2 className="w-3 h-3 animate-spin" style={{ color: preset.accent }} />
+          <div className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-[#ece8e0] border border-[#cfc8ba] text-[11px] text-[#5f5a52]">
+            <Loader2 className="w-3 h-3 animate-spin text-[#d9461e]" />
             Applying...
           </div>
         )}

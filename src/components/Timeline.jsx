@@ -176,7 +176,7 @@ export default function Timeline({
           <button
             onClick={() => onSeek(0)}
             title="Jump to start"
-            className="p-1.5 rounded hover:bg-[#1c1c21] text-[#b7b6b0] hover:text-[#eceae4] cursor-pointer"
+            className="p-1.5 rounded hover:bg-[#e2ddd3] text-[#524e46] hover:text-[#1a1a1a] cursor-pointer"
           >
             <SkipBack className="w-3.5 h-3.5" />
           </button>
@@ -251,7 +251,7 @@ export default function Timeline({
           <button
             onClick={() => setPxPerSec((z) => Math.max(14, z - 8))}
             title="Zoom out timeline"
-            className="p-1 rounded hover:bg-[#1c1c21] text-[#8b8b93] hover:text-[#eceae4] cursor-pointer"
+            className="p-1 rounded hover:bg-[#e2ddd3] text-[#5f5a52] hover:text-[#1a1a1a] cursor-pointer"
           >
             <ZoomOut className="w-3.5 h-3.5" />
           </button>
@@ -262,12 +262,11 @@ export default function Timeline({
             value={pxPerSec}
             onChange={(e) => setPxPerSec(Number(e.target.value))}
             className="w-20 cursor-pointer"
-            style={{ accentColor: preset.accent }}
           />
           <button
             onClick={() => setPxPerSec((z) => Math.min(90, z + 8))}
             title="Zoom in timeline"
-            className="p-1 rounded hover:bg-[#1c1c21] text-[#8b8b93] hover:text-[#eceae4] cursor-pointer"
+            className="p-1 rounded hover:bg-[#e2ddd3] text-[#5f5a52] hover:text-[#1a1a1a] cursor-pointer"
           >
             <ZoomIn className="w-3.5 h-3.5" />
           </button>
@@ -490,13 +489,13 @@ export default function Timeline({
             <div className="h-9 border-b border-[#dfd9cd] relative bg-[#f6f4ef] flex items-center">
               {audioUrl ? (
                 <div
-                  className="h-7 rounded mx-0.5 flex items-center gap-[2px] px-1.5 overflow-hidden border border-[#2c443b] bg-[#14201c]"
+                  className="h-7 rounded mx-0.5 flex items-center gap-[2px] px-1.5 overflow-hidden border border-[#86efac] bg-[#dcfce7]"
                   style={{ width: Math.min(trackWidth, Math.max(120, totalDuration * pxPerSec)), opacity: audioMuted ? 0.3 : 1 }}
                 >
                   {(waveform.length ? waveform : Array.from({ length: 80 }, () => 0.35)).map((peak, i) => (
                     <span
                       key={i}
-                      className="w-[2px] rounded-full bg-emerald-400/75 shrink-0"
+                      className="w-[2px] rounded-full bg-[#15803d] shrink-0"
                       style={{ height: `${Math.max(16, Math.round(peak * 95))}%` }}
                     />
                   ))}
