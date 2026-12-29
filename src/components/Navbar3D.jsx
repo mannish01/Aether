@@ -10,8 +10,8 @@ const NAV_ITEMS = [
 ];
 
 /**
- * Seamless edge-to-edge translucent top bar (Apple / Linear style)
- * with free-floating pixelated A logo and boxless links.
+ * Completely borderless floating navigation — zero background, zero border, zero box.
+ * Just the stylized pixelated A logo, links, and Download floating over the page.
  */
 export default function Navbar3D({ onDownload }) {
   const [activeId, setActiveId] = useState('features');
@@ -34,19 +34,19 @@ export default function Navbar3D({ onDownload }) {
   }, []);
 
   return (
-    <header className="fixed top-0 inset-x-0 z-50 h-14 bg-[#07090d]/72 backdrop-blur-xl border-b border-white/[0.08] select-none">
+    <header className="fixed top-0 inset-x-0 z-50 h-16 pointer-events-none select-none">
       <div className="max-w-6xl mx-auto h-full px-5 sm:px-8 flex items-center justify-between gap-4">
         {/* Free-floating stylized pixelated A logo */}
         <a
           href="#top"
           aria-label="Aether home"
-          className="inline-flex items-center transition-transform duration-150 hover:scale-110 active:scale-95 shrink-0"
+          className="pointer-events-auto inline-flex items-center transition-transform duration-150 hover:scale-110 active:scale-95 shrink-0"
         >
-          <PixelLogo size={26} />
+          <PixelLogo size={28} />
         </a>
 
-        {/* Boxless nav links */}
-        <nav className="hidden md:flex items-center gap-8">
+        {/* Completely borderless floating links */}
+        <nav className="pointer-events-auto hidden md:flex items-center gap-8">
           {NAV_ITEMS.map((item) => {
             const active = activeId === item.id;
             return (
@@ -54,8 +54,8 @@ export default function Navbar3D({ onDownload }) {
                 key={item.id}
                 href={`#${item.id}`}
                 onClick={() => setActiveId(item.id)}
-                className={`text-[13px] font-medium transition-colors duration-150 cursor-pointer ${
-                  active ? 'text-white' : 'text-[#9aa7be] hover:text-white'
+                className={`text-[13px] font-medium transition-colors duration-150 cursor-pointer drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)] ${
+                  active ? 'text-white' : 'text-[#9cb0d1] hover:text-white'
                 }`}
               >
                 {item.label}
@@ -64,10 +64,10 @@ export default function Navbar3D({ onDownload }) {
           })}
         </nav>
 
-        {/* Boxless Download action */}
+        {/* Borderless floating Download action */}
         <button
           onClick={onDownload}
-          className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#7da8ff] hover:text-white transition-colors duration-150 cursor-pointer shrink-0"
+          className="pointer-events-auto inline-flex items-center gap-1.5 text-[13px] font-medium text-[#7da8ff] hover:text-white transition-colors duration-150 cursor-pointer shrink-0 drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]"
         >
           <Download className="w-3.5 h-3.5" />
           <span>Download</span>
