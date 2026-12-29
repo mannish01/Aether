@@ -4,7 +4,9 @@ import {
   Undo2,
   Redo2,
   Settings,
-  Film,
+  BookOpen,
+  Compass,
+  SlidersHorizontal,
   RectangleHorizontal,
   RectangleVertical,
 } from 'lucide-react';
@@ -18,8 +20,8 @@ export default function TopMenuBar({
   onStyleChange,
   aspectRatio,
   onAspectChange,
-  editorMode,
-  onEditorModeChange,
+  workspaceStep,
+  onWorkspaceStepChange,
   canUndo,
   canRedo,
   onUndo,
@@ -45,38 +47,42 @@ export default function TopMenuBar({
     return () => window.removeEventListener('mousedown', close);
   }, []);
 
-  return (
-    <header className="h-11 px-3 border-b border-[#cfc8ba] bg-[#f9f7f3] text-[#18181b] flex items-center justify-between gap-2 shrink-0 select-none z-40">
-      {/* Left: Brand + Classic Editor Menu Strip */}
-      <div className="flex items-center gap-1.5 min-w-0" ref={menuRef}>
-        <div className="flex items-center gap-2 pr-2.5 mr-0.5 border-r border-[#cfc8ba] shrink-0">
-          <span
-            className="w-2.5 h-2.5 rounded-full"
-            style={{ backgroundColor: preset.accent }}
-          />
-          <span className="font-semibold tracking-tight text-sm text-[#18181b]">
-            Aether
-          </span>
-        </div>
+  const steps = [
+    { id: 'story', label: 'Story', Icon: BookOpen },
+    { id: 'explore', label: 'Explore', Icon: Compass },
+    { id: 'edit', label: 'Edit', Icon: SlidersHorizontal },
+  ];
 
-        {/* File Menu */}
-        <div className="relative">
+  return (
+    <header className="h-12 px-3 sm:px-4 border-b border-[#26262e] bg-[#151518] text-[#f4f4f5] flex items-center justify-between gap-2 shrink-0 select-none z-40">
+      {/* Left: Brand + File/Edit/View */}
+      <div className="flex items-center gap-1.5 min-w-0" ref={menuRef}>
+        <button
+          onClick={() => onWorkspaceStepChange('story')}
+          className="flex items-center gap-2 pr-2.5 mr-1 border-r border-[#2c2c34] shrink-0 cursor-pointer"
+        >
+          <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: preset.accent }} />
+          <span className="font-semibold tracking-tight text-sm text-[#f4f4f5]">Aether</span>
+        </button>
+
+        {/* File */}
+        <div className="relative hidden sm:block">
           <button
             onClick={() => setOpenMenu(openMenu === 'file' ? null : 'file')}
-            className="px-2 py-1 rounded text-xs font-medium text-[#524e46] hover:bg-[#e9e5dc] hover:text-[#18181b] cursor-pointer"
+            className="px-2 py-1 rounded-md text-xs text-[#a1a1aa] hover:bg-[#1e1e23] hover:text-[#f4f4f5] cursor-pointer"
           >
             File
           </button>
           {openMenu === 'file' && (
-            <div className="absolute left-0 top-full mt-1 w-44 rounded-lg bg-[#f9f7f3] border border-[#cfc8ba] shadow-lg py-1 z-50 text-xs">
+            <div className="absolute left-0 top-full mt-1 w-44 rounded-lg bg-[#18181c] border border-[#2c2c34] shadow-xl py-1 z-50 text-xs">
               <button
                 onClick={() => { onResetDemo(); setOpenMenu(null); }}
-                className="w-full text-left px-3 py-1.5 hover:bg-[#ece8e0] text-[#18181b] cursor-pointer"
+                className="w-full text-left px-3 py-1.5 hover:bg-[#24242b] text-[#f4f4f5] cursor-pointer"
               >
-                New / Reset Demo
+                Reset demo
               </button>
-              <label className="block w-full text-left px-3 py-1.5 hover:bg-[#ece8e0] text-[#18181b] cursor-pointer">
-                Import Project...
+              <label className="block w-full text-left px-3 py-1.5 hover:bg-[#24242b] text-[#f4f4f5] cursor-pointer">
+                Import project...
                 <input
                   type="file"
                   accept="application/json,.json"
@@ -84,16 +90,16 @@ export default function TopMenuBar({
                   className="hidden"
                 />
               </label>
-              <div className="my-1 border-t border-[#dfd9cd]" />
+              <div className="my-1 border-t border-[#26262e]" />
               <button
                 onClick={() => { onExportJson(); setOpenMenu(null); }}
-                className="w-full text-left px-3 py-1.5 hover:bg-[#ece8e0] text-[#18181b] cursor-pointer"
+                className="w-full text-left px-3 py-1.5 hover:bg-[#24242b] text-[#f4f4f5] cursor-pointer"
               >
                 Save project.json
               </button>
               <button
                 onClick={() => { onExportCredits(); setOpenMenu(null); }}
-                className="w-full text-left px-3 py-1.5 hover:bg-[#ece8e0] text-[#18181b] cursor-pointer"
+                className="w-full text-left px-3 py-1.5 hover:bg-[#24242b] text-[#f4f4f5] cursor-pointer"
               >
                 Export credits.txt
               </button>
@@ -101,75 +107,68 @@ export default function TopMenuBar({
           )}
         </div>
 
-        {/* Edit Menu */}
-        <div className="relative">
+        {/* Edit */}
+        <div className="relative hidden sm:block">
           <button
             onClick={() => setOpenMenu(openMenu === 'edit' ? null : 'edit')}
-            className="px-2 py-1 rounded text-xs font-medium text-[#524e46] hover:bg-[#e9e5dc] hover:text-[#18181b] cursor-pointer"
+            className="px-2 py-1 rounded-md text-xs text-[#a1a1aa] hover:bg-[#1e1e23] hover:text-[#f4f4f5] cursor-pointer"
           >
             Edit
           </button>
           {openMenu === 'edit' && (
-            <div className="absolute left-0 top-full mt-1 w-48 rounded-lg bg-[#f9f7f3] border border-[#cfc8ba] shadow-lg py-1 z-50 text-xs">
+            <div className="absolute left-0 top-full mt-1 w-48 rounded-lg bg-[#18181c] border border-[#2c2c34] shadow-xl py-1 z-50 text-xs">
               <button
                 onClick={() => { onUndo(); setOpenMenu(null); }}
                 disabled={!canUndo}
-                className="w-full flex justify-between px-3 py-1.5 hover:bg-[#ece8e0] text-[#18181b] disabled:opacity-35 cursor-pointer"
+                className="w-full flex justify-between px-3 py-1.5 hover:bg-[#24242b] text-[#f4f4f5] disabled:opacity-35 cursor-pointer"
               >
-                <span>Undo</span><span className="text-[#8a8378]">Ctrl+Z</span>
+                <span>Undo</span><span className="text-[#71717a]">Ctrl+Z</span>
               </button>
               <button
                 onClick={() => { onRedo(); setOpenMenu(null); }}
                 disabled={!canRedo}
-                className="w-full flex justify-between px-3 py-1.5 hover:bg-[#ece8e0] text-[#18181b] disabled:opacity-35 cursor-pointer"
+                className="w-full flex justify-between px-3 py-1.5 hover:bg-[#24242b] text-[#f4f4f5] disabled:opacity-35 cursor-pointer"
               >
-                <span>Redo</span><span className="text-[#8a8378]">Ctrl+Y</span>
+                <span>Redo</span><span className="text-[#71717a]">Ctrl+Y</span>
               </button>
-              <div className="my-1 border-t border-[#dfd9cd]" />
+              <div className="my-1 border-t border-[#26262e]" />
               <button
                 onClick={() => { onSplit(); setOpenMenu(null); }}
-                className="w-full flex justify-between px-3 py-1.5 hover:bg-[#ece8e0] text-[#18181b] cursor-pointer"
+                className="w-full flex justify-between px-3 py-1.5 hover:bg-[#24242b] text-[#f4f4f5] cursor-pointer"
               >
-                <span>Split Clip</span><span className="text-[#8a8378]">S</span>
+                <span>Split clip</span><span className="text-[#71717a]">S</span>
               </button>
               <button
                 onClick={() => { onDuplicate(); setOpenMenu(null); }}
-                className="w-full flex justify-between px-3 py-1.5 hover:bg-[#ece8e0] text-[#18181b] cursor-pointer"
+                className="w-full flex justify-between px-3 py-1.5 hover:bg-[#24242b] text-[#f4f4f5] cursor-pointer"
               >
-                <span>Duplicate</span><span className="text-[#8a8378]">+</span>
+                <span>Duplicate</span><span className="text-[#71717a]">+</span>
               </button>
               <button
                 onClick={() => { onDelete(); setOpenMenu(null); }}
-                className="w-full flex justify-between px-3 py-1.5 hover:bg-[#ece8e0] text-[#d9481f] cursor-pointer"
+                className="w-full flex justify-between px-3 py-1.5 hover:bg-[#24242b] text-rose-400 cursor-pointer"
               >
-                <span>Delete Clip</span><span className="text-[#8a8378]">Del</span>
+                <span>Delete clip</span><span className="text-[#71717a]">Del</span>
               </button>
             </div>
           )}
         </div>
 
-        {/* View Menu */}
-        <div className="relative">
+        {/* Style */}
+        <div className="relative hidden md:block">
           <button
-            onClick={() => setOpenMenu(openMenu === 'view' ? null : 'view')}
-            className="px-2 py-1 rounded text-xs font-medium text-[#524e46] hover:bg-[#e9e5dc] hover:text-[#18181b] cursor-pointer"
+            onClick={() => setOpenMenu(openMenu === 'style' ? null : 'style')}
+            className="px-2 py-1 rounded-md text-xs text-[#a1a1aa] hover:bg-[#1e1e23] hover:text-[#f4f4f5] cursor-pointer"
           >
-            View
+            Style
           </button>
-          {openMenu === 'view' && (
-            <div className="absolute left-0 top-full mt-1 w-48 rounded-lg bg-[#f9f7f3] border border-[#cfc8ba] shadow-lg py-1 z-50 text-xs">
-              <button
-                onClick={() => { onEditorModeChange(!editorMode); setOpenMenu(null); }}
-                className="w-full flex justify-between px-3 py-1.5 hover:bg-[#ece8e0] text-[#18181b] cursor-pointer"
-              >
-                <span>{editorMode ? 'Switch to Studio' : 'Switch to Editor'}</span><span className="text-[#8a8378]">E</span>
-              </button>
-              <div className="my-1 border-t border-[#dfd9cd]" />
+          {openMenu === 'style' && (
+            <div className="absolute left-0 top-full mt-1 w-44 rounded-lg bg-[#18181c] border border-[#2c2c34] shadow-xl py-1 z-50 text-xs">
               {Object.values(STYLE_PRESETS).map((st) => (
                 <button
                   key={st.id}
                   onClick={() => { onStyleChange(st.id); setOpenMenu(null); }}
-                  className="w-full flex justify-between px-3 py-1.5 hover:bg-[#ece8e0] cursor-pointer text-[#18181b]"
+                  className="w-full flex justify-between px-3 py-1.5 hover:bg-[#24242b] text-[#f4f4f5] cursor-pointer"
                 >
                   <span>{st.name}</span>
                   {styleId === st.id && <span style={{ color: st.accent }}>●</span>}
@@ -182,65 +181,60 @@ export default function TopMenuBar({
         <input
           value={title}
           onChange={(e) => onTitleChange(e.target.value)}
-          className="hidden md:block ml-2 pl-2.5 border-l border-[#cfc8ba] bg-transparent outline-none text-xs text-[#6b665c] focus:text-[#18181b] max-w-[190px] truncate"
+          className="hidden lg:block ml-2 pl-2.5 border-l border-[#2c2c34] bg-transparent outline-none text-xs text-[#8e8e98] focus:text-[#f4f4f5] max-w-[180px] truncate"
         />
       </div>
 
-      {/* Center: Studio / Editor Mode & Aspect Toggle */}
-      <div className="hidden sm:flex items-center gap-2">
-        <div className="flex items-center bg-[#e9e5dc] border border-[#cfc8ba] rounded-md p-0.5">
-          <button
-            onClick={() => onEditorModeChange(false)}
-            className="px-2.5 py-0.5 rounded text-xs font-medium cursor-pointer transition-colors"
-            style={{
-              backgroundColor: !editorMode ? '#f9f7f3' : 'transparent',
-              color: !editorMode ? '#18181b' : '#6b665c',
-              boxShadow: !editorMode ? '0 1px 2px rgba(0,0,0,0.08)' : 'none',
-            }}
-          >
-            Studio
-          </button>
-          <button
-            onClick={() => onEditorModeChange(true)}
-            className="px-2.5 py-0.5 rounded text-xs font-medium cursor-pointer inline-flex items-center gap-1 transition-colors"
-            style={{
-              backgroundColor: editorMode ? '#18181b' : 'transparent',
-              color: editorMode ? '#f9f7f3' : '#6b665c',
-            }}
-          >
-            <Film className="w-3 h-3" /> Editor
-          </button>
-        </div>
-
-        <div className="hidden lg:flex items-center bg-[#e9e5dc] border border-[#cfc8ba] rounded-md p-0.5">
-          {[
-            { id: '16:9', Icon: RectangleHorizontal },
-            { id: '9:16', Icon: RectangleVertical },
-          ].map(({ id, Icon }) => (
+      {/* Center: Clean 3-Step Workflow Switcher */}
+      <nav className="flex items-center gap-0.5 p-0.5 rounded-lg bg-[#0d0d0f] border border-[#26262e]">
+        {steps.map(({ id, label, Icon }) => {
+          const active = workspaceStep === id;
+          return (
             <button
               key={id}
-              onClick={() => onAspectChange(id)}
-              title={id}
-              className="px-2 py-0.5 rounded text-[11px] font-mono-tech flex items-center gap-1 cursor-pointer"
+              onClick={() => onWorkspaceStepChange(id)}
+              className="px-2.5 sm:px-3 py-1 rounded-md text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer transition-colors"
               style={{
-                backgroundColor: aspectRatio === id ? '#f9f7f3' : 'transparent',
-                color: aspectRatio === id ? '#18181b' : '#6b665c',
-                boxShadow: aspectRatio === id ? '0 1px 2px rgba(0,0,0,0.08)' : 'none',
+                backgroundColor: active ? '#26262d' : 'transparent',
+                color: active ? '#f4f4f5' : '#8e8e98',
               }}
             >
-              <Icon className="w-3 h-3" /> {id}
+              <Icon className="w-3.5 h-3.5" style={active ? { color: preset.accent } : undefined} />
+              <span>{label}</span>
             </button>
-          ))}
-        </div>
-      </div>
+          );
+        })}
+      </nav>
 
-      {/* Right: Quick Tools & Export CTA */}
+      {/* Right: Aspect + Tools + Export */}
       <div className="flex items-center gap-1 shrink-0">
+        {workspaceStep !== 'story' && (
+          <div className="hidden xl:flex items-center bg-[#0d0d0f] border border-[#26262e] rounded-lg p-0.5 mr-1">
+            {[
+              { id: '16:9', Icon: RectangleHorizontal },
+              { id: '9:16', Icon: RectangleVertical },
+            ].map(({ id, Icon }) => (
+              <button
+                key={id}
+                onClick={() => onAspectChange(id)}
+                title={id}
+                className="px-2 py-0.5 rounded text-[11px] font-mono-tech flex items-center gap-1 cursor-pointer"
+                style={{
+                  backgroundColor: aspectRatio === id ? '#26262d' : 'transparent',
+                  color: aspectRatio === id ? '#f4f4f5' : '#8e8e98',
+                }}
+              >
+                <Icon className="w-3 h-3" /> {id}
+              </button>
+            ))}
+          </div>
+        )}
+
         <button
           onClick={onUndo}
           disabled={!canUndo}
           title="Undo (Ctrl+Z)"
-          className="p-1.5 rounded-md hover:bg-[#e9e5dc] text-[#524e46] hover:text-[#18181b] disabled:opacity-30 cursor-pointer"
+          className="p-1.5 rounded-md hover:bg-[#1e1e23] text-[#8e8e98] hover:text-[#f4f4f5] disabled:opacity-30 cursor-pointer"
         >
           <Undo2 className="w-3.5 h-3.5" />
         </button>
@@ -248,20 +242,20 @@ export default function TopMenuBar({
           onClick={onRedo}
           disabled={!canRedo}
           title="Redo (Ctrl+Y)"
-          className="p-1.5 rounded-md hover:bg-[#e9e5dc] text-[#524e46] hover:text-[#18181b] disabled:opacity-30 cursor-pointer"
+          className="p-1.5 rounded-md hover:bg-[#1e1e23] text-[#8e8e98] hover:text-[#f4f4f5] disabled:opacity-30 cursor-pointer"
         >
           <Redo2 className="w-3.5 h-3.5" />
         </button>
         <button
           onClick={onOpenSettings}
-          title="AI Settings"
-          className="p-1.5 rounded-md hover:bg-[#e9e5dc] text-[#524e46] hover:text-[#18181b] cursor-pointer"
+          title="AI settings"
+          className="p-1.5 rounded-md hover:bg-[#1e1e23] text-[#8e8e98] hover:text-[#f4f4f5] cursor-pointer"
         >
           <Settings className="w-3.5 h-3.5" />
         </button>
         <button
           onClick={onOpenExport}
-          className="ml-1 inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-semibold cursor-pointer bg-[#ff5a26] text-white hover:bg-[#e54b1b] transition-colors shadow-sm"
+          className="ml-1 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer bg-[#f4f4f5] text-[#0d0d0f] hover:bg-white transition-colors"
         >
           <Download className="w-3.5 h-3.5" /> Export
         </button>

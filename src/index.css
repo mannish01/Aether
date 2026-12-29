@@ -1,32 +1,32 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #f2efe9;
-  --panel: #f9f7f3;
-  --surface: #ece8e0;
-  --surface-2: #e2ddd3;
-  --border: #cfc8ba;
-  --ink: #18181b;
-  --text: #18181b;
-  --muted: #6b665c;
-  --accent: #ff5a26;
-  --accent-dim: rgba(255, 90, 38, 0.12);
+  --bg: #0d0d0f;
+  --panel: #151518;
+  --surface: #1e1e23;
+  --surface-2: #26262d;
+  --border: #2c2c34;
+  --ink: #f4f4f5;
+  --text: #f4f4f5;
+  --muted: #8e8e98;
+  --accent: #3b82f6;
+  --accent-dim: rgba(59, 130, 246, 0.14);
 }
 
-/* Clean drafting-table backdrop behind the cinema monitor */
+/* Calm neutral dark stage behind preview monitor */
 .studio-stage-bg {
-  background-color: #e9e5dc;
-  background-image: radial-gradient(rgba(24, 24, 27, 0.08) 1px, transparent 1px);
-  background-size: 18px 18px;
+  background-color: #0b0b0d;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
-/* Minimal crisp sliders */
+/* Minimal modern dark sliders */
 input[type='range'] {
   -webkit-appearance: none;
   appearance: none;
   height: 3px;
   border-radius: 999px;
-  background: #cfc8ba;
+  background: #2f2f38;
   outline: none;
 }
 
@@ -36,15 +36,14 @@ input[type='range']::-webkit-slider-thumb {
   width: 11px;
   height: 11px;
   border-radius: 999px;
-  background: #18181b;
-  border: 2px solid #f9f7f3;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  background: #f4f4f5;
+  border: 2px solid #0d0d0f;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
   cursor: pointer;
   transition: transform 0.12s ease;
 }
 
 input[type='range']::-webkit-slider-thumb:hover {
-  background: #ff5a26;
   transform: scale(1.2);
 }
 

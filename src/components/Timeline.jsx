@@ -68,7 +68,6 @@ export default function Timeline({
 
   const trackWidth = Math.max(680, Math.ceil((totalDuration + 2) * pxPerSec));
 
-  // Decode real waveform peaks from uploaded voice-over
   useEffect(() => {
     if (!audioUrl) {
       setWaveform([]);
@@ -104,7 +103,6 @@ export default function Timeline({
     };
   }, [audioUrl]);
 
-  // Drag playhead on ruler
   const scrubFromClientX = useCallback(
     (clientX) => {
       const el = rulerRef.current;
@@ -128,7 +126,6 @@ export default function Timeline({
     window.addEventListener('pointerup', onUp);
   };
 
-  // Drag trim edge handle
   const startTrim = (e, idx, side) => {
     e.stopPropagation();
     e.preventDefault();
@@ -152,106 +149,100 @@ export default function Timeline({
       const deltaSec = (side === 'right' ? dx : -dx) / pxPerSec;
       const nextDur = Math.max(1.5, Math.min(30, Number((startDur + deltaSec).toFixed(1))));
       setTrimState(null);
-      if (Math.abs(nextDur - startDur) >= 0.1) {
-        onTrimShot(idx, nextDur);
-      }
+      if (Math.abs(nextDur - startDur) >= 0.1) onTrimShot(idx, nextDur);
     };
 
     window.addEventListener('pointermove', onMove);
     window.addEventListener('pointerup', onUp);
   };
 
-  // Ruler ticks
   const tickStep = pxPerSec >= 55 ? 1 : pxPerSec >= 26 ? 2 : 5;
   const ticks = [];
-  for (let t = 0; t <= Math.ceil(totalDuration + 2); t += tickStep) {
-    ticks.push(t);
-  }
+  for (let t = 0; t <= Math.ceil(totalDuration + 2); t += tickStep) ticks.push(t);
 
   return (
-    <div className="border-t border-[#cfc8ba] bg-[#f9f7f3] text-[#18181b] flex flex-col select-none shrink-0">
-      {/* Timeline Toolbar */}
-      <div className="h-9 px-3 border-b border-[#dfd9cd] flex items-center justify-between gap-2 overflow-x-auto bg-[#f2efe9]">
-        <div className="flex items-center gap-1.5 shrink-0">
+    <div className="border-t border-[#26262e] bg-[#151518] text-[#f4f4f5] flex flex-col select-none shrink-0">
+      {/* Toolbar */}
+      <div className="h-9 px-3 border-b border-[#222229] flex items-center justify-between gap-2 overflow-x-auto bg-[#121215]">
+        <div className="flex items-center gap-1 shrink-0">
           <button
             onClick={() => onSeek(0)}
-            title="Jump to start"
-            className="p-1.5 rounded hover:bg-[#e2ddd3] text-[#524e46] hover:text-[#1a1a1a] cursor-pointer"
+            title="Start"
+            className="p-1.5 rounded hover:bg-[#1e1e23] text-[#a1a1aa] hover:text-white cursor-pointer"
           >
             <SkipBack className="w-3.5 h-3.5" />
           </button>
           <button
             onClick={() => onSeek(Math.max(0, playTime - 0.1))}
-            title="Step back 0.1s (←)"
-            className="p-1 rounded hover:bg-[#e2ddd3] text-[#524e46] hover:text-[#18181b] cursor-pointer"
+            title="Step back (←)"
+            className="p-1 rounded hover:bg-[#1e1e23] text-[#a1a1aa] hover:text-white cursor-pointer"
           >
             <ChevronLeft className="w-3.5 h-3.5" />
           </button>
           <button
             onClick={onTogglePlay}
             title="Play / Pause (Space)"
-            className="w-7 h-7 rounded-full flex items-center justify-center cursor-pointer shrink-0 bg-[#ff5a26] text-white shadow-sm"
+            className="w-6 h-6 rounded-full flex items-center justify-center cursor-pointer shrink-0"
+            style={{ backgroundColor: preset.accent, color: '#0d0d0f' }}
           >
-            {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5 ml-0.5" />}
+            {isPlaying ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3 ml-0.5" />}
           </button>
           <button
             onClick={() => onSeek(Math.min(totalDuration, playTime + 0.1))}
-            title="Step forward 0.1s (→)"
-            className="p-1 rounded hover:bg-[#e2ddd3] text-[#524e46] hover:text-[#18181b] cursor-pointer"
+            title="Step forward (→)"
+            className="p-1 rounded hover:bg-[#1e1e23] text-[#a1a1aa] hover:text-white cursor-pointer"
           >
             <ChevronRight className="w-3.5 h-3.5" />
           </button>
 
-          <span className="ml-1 text-[11px] font-mono-tech tabular-nums text-[#18181b] bg-[#e9e5dc] px-2 py-0.5 rounded border border-[#cfc8ba]">
-            {formatTimecode(playTime)} <span className="text-[#7a7469]">/ {formatTimecode(totalDuration)}</span>
+          <span className="ml-1 text-[11px] font-mono-tech tabular-nums text-[#d4d4dc] bg-[#0d0d0f] px-2 py-0.5 rounded border border-[#26262e]">
+            {formatTimecode(playTime)} <span className="text-[#5f5f6a]">/ {formatTimecode(totalDuration)}</span>
           </span>
 
-          <div className="w-px h-5 bg-[#cfc8ba] mx-1" />
+          <div className="w-px h-4 bg-[#26262e] mx-1.5" />
 
           <button
             onClick={onAddMarker}
-            title="Add marker at playhead (M)"
-            className="p-1.5 rounded bg-[#f9f7f3] border border-[#cfc8ba] hover:border-[#18181b] text-[#524e46] hover:text-[#18181b] cursor-pointer"
+            title="Add marker (M)"
+            className="p-1.5 rounded bg-[#1e1e23] border border-[#2c2c34] hover:border-[#4a4a55] text-[#a1a1aa] hover:text-white cursor-pointer"
           >
             <Flag className="w-3 h-3" />
           </button>
-
           <button
             onClick={onSplit}
-            title="Split clip at playhead (S)"
-            className="inline-flex items-center gap-1 px-2 py-1 rounded text-[11px] font-medium bg-[#f9f7f3] border border-[#cfc8ba] hover:border-[#18181b] text-[#18181b] cursor-pointer"
+            title="Split clip (S)"
+            className="inline-flex items-center gap-1 px-2 py-1 rounded text-[11px] bg-[#1e1e23] border border-[#2c2c34] hover:border-[#4a4a55] text-[#e4e4e7] cursor-pointer"
           >
             <Scissors className="w-3 h-3" /> Split
           </button>
           <button
             onClick={onAddShot}
-            title="Add new clip"
-            className="inline-flex items-center gap-1 px-2 py-1 rounded text-[11px] font-medium bg-[#f9f7f3] border border-[#cfc8ba] hover:border-[#18181b] text-[#18181b] cursor-pointer"
+            title="Add clip"
+            className="inline-flex items-center gap-1 px-2 py-1 rounded text-[11px] bg-[#1e1e23] border border-[#2c2c34] hover:border-[#4a4a55] text-[#e4e4e7] cursor-pointer"
           >
             <Plus className="w-3 h-3" /> Clip
           </button>
           <button
             onClick={() => onDuplicateShot(selectedIdx)}
-            title="Duplicate selected clip"
-            className="p-1.5 rounded bg-[#f9f7f3] border border-[#cfc8ba] hover:border-[#18181b] text-[#524e46] hover:text-[#18181b] cursor-pointer"
+            title="Duplicate"
+            className="p-1.5 rounded bg-[#1e1e23] border border-[#2c2c34] hover:border-[#4a4a55] text-[#a1a1aa] hover:text-white cursor-pointer"
           >
             <Copy className="w-3 h-3" />
           </button>
           <button
             onClick={() => onDeleteShot(selectedIdx)}
-            title="Delete selected clip (Del)"
-            className="p-1.5 rounded bg-[#f9f7f3] border border-[#cfc8ba] hover:border-[#d9481f] text-[#524e46] hover:text-[#d9481f] cursor-pointer"
+            title="Delete (Del)"
+            className="p-1.5 rounded bg-[#1e1e23] border border-[#2c2c34] hover:border-rose-500/50 text-[#a1a1aa] hover:text-rose-400 cursor-pointer"
           >
             <Trash2 className="w-3 h-3" />
           </button>
         </div>
 
-        {/* Zoom Controls */}
         <div className="flex items-center gap-1.5 shrink-0">
           <button
             onClick={() => setPxPerSec((z) => Math.max(14, z - 8))}
-            title="Zoom out timeline"
-            className="p-1 rounded hover:bg-[#e2ddd3] text-[#5f5a52] hover:text-[#1a1a1a] cursor-pointer"
+            title="Zoom out"
+            className="p-1 rounded hover:bg-[#1e1e23] text-[#8e8e98] hover:text-white cursor-pointer"
           >
             <ZoomOut className="w-3.5 h-3.5" />
           </button>
@@ -265,80 +256,65 @@ export default function Timeline({
           />
           <button
             onClick={() => setPxPerSec((z) => Math.min(90, z + 8))}
-            title="Zoom in timeline"
-            className="p-1 rounded hover:bg-[#e2ddd3] text-[#5f5a52] hover:text-[#1a1a1a] cursor-pointer"
+            title="Zoom in"
+            className="p-1 rounded hover:bg-[#1e1e23] text-[#8e8e98] hover:text-white cursor-pointer"
           >
             <ZoomIn className="w-3.5 h-3.5" />
           </button>
         </div>
       </div>
 
-      {/* Track Headers + Scrollable Multi-Track Body */}
+      {/* Tracks */}
       <div className="flex min-h-0">
-        {/* Sticky Left Track Labels */}
-        <div className="w-16 sm:w-20 border-r border-[#cfc8ba] bg-[#f2efe9] shrink-0 flex flex-col">
-          <div className="h-6 border-b border-[#dfd9cd] px-2 flex items-center justify-center text-[9px] font-mono-tech uppercase tracking-wider text-[#7a7469]">
-            Track
+        <div className="w-16 border-r border-[#26262e] bg-[#121215] shrink-0 flex flex-col">
+          <div className="h-6 border-b border-[#222229]" />
+          <div className="h-14 border-b border-[#222229] flex items-center justify-center gap-1 text-[10px] font-mono-tech text-[#d4d4dc]">
+            <Image className="w-3 h-3" style={{ color: preset.accent }} /> V1
           </div>
-          <div className="h-16 border-b border-[#dfd9cd] flex items-center justify-center gap-1 text-[10px] font-mono-tech font-medium text-[#18181b]" title="Video track">
-            <Image className="w-3 h-3 shrink-0" style={{ color: preset.accent }} />
-            <span>V1</span>
+          <div className="h-7 border-b border-[#222229] flex items-center justify-center gap-1 text-[10px] font-mono-tech text-violet-300">
+            <Type className="w-3 h-3" /> T1
           </div>
-          <div className="h-7 border-b border-[#dfd9cd] flex items-center justify-center gap-1 text-[10px] font-mono-tech font-medium text-[#92611a]" title="Captions track">
-            <Type className="w-3 h-3 shrink-0" />
-            <span>T1</span>
-          </div>
-          <div className="h-9 border-b border-[#dfd9cd] px-1.5 flex items-center justify-center gap-1 text-[10px] font-mono-tech font-medium text-[#276749]" title="Voice-over track">
+          <div className="h-9 border-b border-[#222229] px-1 flex items-center justify-center gap-1 text-[10px] font-mono-tech text-emerald-300">
             <span>A1</span>
-            <button
-              onClick={onToggleAudioMute}
-              title={audioMuted ? 'Unmute' : 'Mute'}
-              className="hover:text-[#18181b] cursor-pointer"
-            >
-              {audioMuted ? <VolumeX className="w-3 h-3 text-[#d9481f]" /> : <Volume2 className="w-3 h-3" />}
+            <button onClick={onToggleAudioMute} className="hover:text-white cursor-pointer">
+              {audioMuted ? <VolumeX className="w-3 h-3 text-rose-400" /> : <Volume2 className="w-3 h-3" />}
             </button>
           </div>
-          <div className="h-8 px-1.5 flex items-center justify-center gap-1 text-[10px] font-mono-tech" title="Ambient score">
+          <div className="h-8 px-1 flex items-center justify-center">
             <button
               onClick={onToggleMusic}
-              title={musicEnabled ? 'Mute score' : 'Enable score'}
-              className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] border cursor-pointer transition-colors"
+              className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] font-mono-tech border cursor-pointer"
               style={{
-                backgroundColor: musicEnabled ? 'rgba(43, 108, 176, 0.14)' : '#ece8e0',
-                borderColor: musicEnabled ? '#2b6cb0' : '#cfc8ba',
-                color: musicEnabled ? '#2b6cb0' : '#6b665c',
+                backgroundColor: musicEnabled ? 'rgba(56,189,248,0.16)' : '#1e1e23',
+                borderColor: musicEnabled ? '#38bdf8' : '#2c2c34',
+                color: musicEnabled ? '#7dd3fc' : '#71717a',
               }}
             >
-              <Music className="w-2.5 h-2.5" />
-              <span>{musicEnabled ? 'ON' : 'OFF'}</span>
+              <Music className="w-2.5 h-2.5" /> {musicEnabled ? 'ON' : 'OFF'}
             </button>
           </div>
         </div>
 
-        {/* Scrollable Tracks */}
         <div ref={scrollerRef} className="flex-1 overflow-x-auto overflow-y-hidden relative">
           <div style={{ width: trackWidth }} className="relative">
-            {/* Playhead Line */}
+            {/* Playhead */}
             <div
               className="absolute top-0 bottom-0 w-[2px] z-20 pointer-events-none"
               style={{ left: playTime * pxPerSec, backgroundColor: preset.accent }}
             >
-              <div
-                className="w-2.5 h-2.5 -ml-[4px] rotate-45 -mt-1"
-                style={{ backgroundColor: preset.accent }}
-              />
+              <div className="w-2.5 h-2.5 -ml-[4px] rotate-45 -mt-1" style={{ backgroundColor: preset.accent }} />
             </div>
 
             {/* Ruler */}
             <div
               ref={rulerRef}
               onPointerDown={startRulerScrub}
-              className="h-6 border-b border-[#dfd9cd] bg-[#ece8e0] relative cursor-ew-resize"
+              className="h-6 border-b border-[#222229] bg-[#16161a] relative cursor-ew-resize"
             >
               {ticks.map((t) => (
                 <div
                   key={t}
-                  className="absolute top-0 bottom-0 border-l border-[#cfc8ba] pl-1 flex items-end pb-0.5 text-[9px] font-mono-tech text-[#6b665c]"
+                  className="absolute top-0 bottom-0 border-l border-[#2c2c34] pl-1 flex items-end pb-0.5 text-[9px] font-mono-tech text-[#71717a]"
                   style={{ left: t * pxPerSec }}
                 >
                   {t}s
@@ -347,15 +323,9 @@ export default function Timeline({
               {markers.map((m) => (
                 <button
                   key={m.id}
-                  onPointerDown={(e) => {
-                    e.stopPropagation();
-                    onSeek(m.time);
-                  }}
-                  onDoubleClick={(e) => {
-                    e.stopPropagation();
-                    onRemoveMarker?.(m.id);
-                  }}
-                  title={`${m.label} (${m.time.toFixed(1)}s) — click to jump, double-click to remove`}
+                  onPointerDown={(e) => { e.stopPropagation(); onSeek(m.time); }}
+                  onDoubleClick={(e) => { e.stopPropagation(); onRemoveMarker?.(m.id); }}
+                  title={`${m.label} (${m.time.toFixed(1)}s)`}
                   style={{ left: m.time * pxPerSec - 5 }}
                   className="absolute top-0.5 z-30 text-amber-400 hover:scale-125 transition-transform cursor-pointer"
                 >
@@ -365,11 +335,10 @@ export default function Timeline({
             </div>
 
             {/* V1 Video Track */}
-            <div className="h-16 border-b border-[#dfd9cd] relative bg-[#e6e2da]">
+            <div className="h-14 border-b border-[#222229] relative bg-[#0d0d0f]">
               {shots.map((shot, idx) => {
                 const dur = trimState?.idx === idx ? trimState.liveDur : shot.end - shot.start;
                 const width = Math.max(28, dur * pxPerSec);
-                const left = shot.start * pxPerSec;
                 const active = idx === selectedIdx;
                 const isDropTarget = dropIdx === idx && dragIdx !== null && dragIdx !== idx;
                 const Icon = shot.type === 'video' ? Video : shot.type === 'map' ? MapIcon : shot.type === 'title_card' ? Type : Image;
@@ -379,10 +348,7 @@ export default function Timeline({
                     key={shot.id}
                     draggable
                     onDragStart={() => setDragIdx(idx)}
-                    onDragOver={(e) => {
-                      e.preventDefault();
-                      setDropIdx(idx);
-                    }}
+                    onDragOver={(e) => { e.preventDefault(); setDropIdx(idx); }}
                     onDragLeave={() => setDropIdx(null)}
                     onDrop={(e) => {
                       e.preventDefault();
@@ -390,94 +356,58 @@ export default function Timeline({
                       setDragIdx(null);
                       setDropIdx(null);
                     }}
-                    onDragEnd={() => {
-                      setDragIdx(null);
-                      setDropIdx(null);
-                    }}
-                    onClick={() => {
-                      onSelectShot(idx);
-                      onSeek(shot.start);
-                    }}
+                    onDragEnd={() => { setDragIdx(null); setDropIdx(null); }}
+                    onClick={() => { onSelectShot(idx); onSeek(shot.start); }}
                     style={{
-                      left,
+                      left: shot.start * pxPerSec,
                       width: width - 2,
-                      borderColor: isDropTarget ? '#ffffff' : active ? preset.accent : '#2e2e38',
+                      borderColor: isDropTarget ? '#fff' : active ? preset.accent : '#2f2f38',
                     }}
                     className={`absolute top-1.5 bottom-1.5 rounded-md border overflow-hidden cursor-grab active:cursor-grabbing group ${
-                      shot.type === 'map'
-                        ? 'bg-[#1a2633]'
-                        : shot.type === 'title_card'
-                        ? 'bg-[#201c28]'
-                        : 'bg-[#19191f]'
+                      shot.type === 'map' ? 'bg-[#172330]' : shot.type === 'title_card' ? 'bg-[#211d29]' : 'bg-[#1a1a20]'
                     }`}
                   >
-                    {/* Thumbnail background */}
                     {shot.type === 'photo' && shot.imageUrl && (
-                      <img
-                        src={shot.imageUrl}
-                        alt=""
-                        draggable={false}
-                        className="absolute inset-0 w-full h-full object-cover opacity-45 pointer-events-none"
-                      />
+                      <img src={shot.imageUrl} alt="" draggable={false} className="absolute inset-0 w-full h-full object-cover opacity-45 pointer-events-none" />
                     )}
-                    <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-black/70 pointer-events-none" />
-
-                    {/* Content */}
+                    <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/40 to-black/70 pointer-events-none" />
                     <div className="relative z-10 h-full px-2 py-1 flex flex-col justify-between pointer-events-none">
                       <div className="flex items-center justify-between gap-1 text-[9px] font-mono-tech">
-                        <span className="inline-flex items-center gap-1 truncate" style={{ color: active ? preset.accent : '#eceae4' }}>
+                        <span className="inline-flex items-center gap-1 truncate" style={{ color: active ? preset.accent : '#f4f4f5' }}>
                           <Icon className="w-2.5 h-2.5 shrink-0" />
                           {String(idx + 1).padStart(2, '0')} {shot.subtitle || shot.type}
                         </span>
-                        <span className="text-white/70 shrink-0">{dur.toFixed(1)}s</span>
+                        <span className="text-white/75 shrink-0">{dur.toFixed(1)}s</span>
                       </div>
                       <div className="flex items-center justify-between gap-1">
                         <span className="text-[9px] text-white/65 truncate">{shot.text}</span>
                         <div className="flex items-center gap-0.5 shrink-0">
                           {shot.speed && shot.speed !== 1 && (
-                            <span className="px-1 rounded bg-white/15 text-[8px] font-mono-tech text-amber-300">
-                              {shot.speed}x
-                            </span>
+                            <span className="px-1 rounded bg-white/15 text-[8px] font-mono-tech text-amber-300">{shot.speed}x</span>
                           )}
                           {shot.transition === 'fade' && (
-                            <span className="px-1 rounded bg-white/15 text-[8px] font-mono-tech text-white/80">
-                              F
-                            </span>
+                            <span className="px-1 rounded bg-white/15 text-[8px] font-mono-tech text-white/80">F</span>
                           )}
                         </div>
                       </div>
                     </div>
-
-                    {/* Left & Right Trim Handles */}
-                    <div
-                      onPointerDown={(e) => startTrim(e, idx, 'left')}
-                      title="Drag to trim clip duration"
-                      className="absolute left-0 top-0 bottom-0 w-1.5 cursor-col-resize bg-transparent group-hover:bg-white/25 z-20"
-                    />
-                    <div
-                      onPointerDown={(e) => startTrim(e, idx, 'right')}
-                      title="Drag to trim clip duration"
-                      className="absolute right-0 top-0 bottom-0 w-1.5 cursor-col-resize bg-transparent group-hover:bg-white/35 z-20"
-                    />
+                    <div onPointerDown={(e) => startTrim(e, idx, 'left')} className="absolute left-0 top-0 bottom-0 w-1.5 cursor-col-resize bg-transparent group-hover:bg-white/25 z-20" />
+                    <div onPointerDown={(e) => startTrim(e, idx, 'right')} className="absolute right-0 top-0 bottom-0 w-1.5 cursor-col-resize bg-transparent group-hover:bg-white/35 z-20" />
                   </div>
                 );
               })}
             </div>
 
-            {/* C1 Caption Track */}
-            <div className="h-7 border-b border-[#dfd9cd] relative bg-[#f2efe9]">
+            {/* T1 Captions */}
+            <div className="h-7 border-b border-[#222229] relative bg-[#111114]">
               {shots.map((shot, idx) => {
                 if (shot.hideCaption) return null;
-                const width = Math.max(20, (shot.end - shot.start) * pxPerSec - 2);
                 return (
                   <div
                     key={`${shot.id}-cap`}
-                    onClick={() => {
-                      onSelectShot(idx);
-                      onSeek(shot.start);
-                    }}
-                    style={{ left: shot.start * pxPerSec, width }}
-                    className="absolute top-1 bottom-1 rounded bg-[#fef3c7] border border-[#e0b860] px-1.5 flex items-center text-[9px] text-[#78350f] truncate cursor-pointer hover:border-[#b7791f]"
+                    onClick={() => { onSelectShot(idx); onSeek(shot.start); }}
+                    style={{ left: shot.start * pxPerSec, width: Math.max(20, (shot.end - shot.start) * pxPerSec - 2) }}
+                    className="absolute top-1 bottom-1 rounded bg-violet-500/15 border border-violet-400/30 px-1.5 flex items-center text-[9px] text-violet-200 truncate cursor-pointer hover:border-violet-300/60"
                   >
                     {shot.text}
                   </div>
@@ -485,25 +415,19 @@ export default function Timeline({
               })}
             </div>
 
-            {/* A1 Voice-Over Waveform Track */}
-            <div className="h-9 border-b border-[#dfd9cd] relative bg-[#f6f4ef] flex items-center">
+            {/* A1 Voice-Over */}
+            <div className="h-9 border-b border-[#222229] relative bg-[#0f1012] flex items-center">
               {audioUrl ? (
                 <div
-                  className="h-7 rounded mx-0.5 flex items-center gap-[2px] px-1.5 overflow-hidden border border-[#86efac] bg-[#dcfce7]"
+                  className="h-7 rounded mx-0.5 flex items-center gap-[2px] px-1.5 overflow-hidden border border-emerald-500/30 bg-emerald-500/15"
                   style={{ width: Math.min(trackWidth, Math.max(120, totalDuration * pxPerSec)), opacity: audioMuted ? 0.3 : 1 }}
                 >
                   {(waveform.length ? waveform : Array.from({ length: 80 }, () => 0.35)).map((peak, i) => (
-                    <span
-                      key={i}
-                      className="w-[2px] rounded-full bg-[#15803d] shrink-0"
-                      style={{ height: `${Math.max(16, Math.round(peak * 95))}%` }}
-                    />
+                    <span key={i} className="w-[2px] rounded-full bg-emerald-400/80 shrink-0" style={{ height: `${Math.max(16, Math.round(peak * 95))}%` }} />
                   ))}
                 </div>
               ) : (
-                <div className="px-3 text-[9.5px] font-mono-tech text-[#444450]">
-                  No audio
-                </div>
+                <div className="px-3 text-[10px] text-[#52525b]">No voice-over</div>
               )}
               {audioUrl && (
                 <input
@@ -513,23 +437,19 @@ export default function Timeline({
                   step={0.05}
                   value={audioVolume}
                   onChange={(e) => onAudioVolumeChange(Number(e.target.value))}
-                  title={`Voice-over volume: ${Math.round(audioVolume * 100)}%`}
                   className="absolute right-2 w-16 opacity-60 hover:opacity-100 cursor-pointer"
-                  style={{ accentColor: '#34d399' }}
                 />
               )}
             </div>
 
-            {/* M1 Ambient Music Track */}
-            <div className="h-8 relative bg-[#f2efe9] flex items-center">
+            {/* M1 Score */}
+            <div className="h-8 relative bg-[#0d0d0f] flex items-center">
               {musicEnabled ? (
                 <div
-                  className="h-5 rounded px-2 flex items-center justify-between text-[9px] font-mono-tech border bg-[#dbeafe] border-[#60a5fa] text-[#1e3a8a]"
-                  style={{
-                    width: Math.max(100, totalDuration * pxPerSec),
-                  }}
+                  className="h-5 rounded px-2 flex items-center justify-between text-[9px] font-mono-tech border bg-sky-500/15 border-sky-400/30 text-sky-200"
+                  style={{ width: Math.max(100, totalDuration * pxPerSec) }}
                 >
-                  <span className="truncate">Synthesized Ambient Score · {preset.name}</span>
+                  <span className="truncate">Ambient score · {preset.name}</span>
                   <input
                     type="range"
                     min={0}
@@ -537,15 +457,11 @@ export default function Timeline({
                     step={0.02}
                     value={musicVolume}
                     onChange={(e) => onMusicVolumeChange(Number(e.target.value))}
-                    title={`Music volume: ${Math.round(musicVolume * 100)}%`}
                     className="w-16 cursor-pointer"
-                    style={{ accentColor: preset.accent }}
                   />
                 </div>
               ) : (
-                <span className="px-3 text-[9.5px] font-mono-tech text-[#444450]">
-                  Score off
-                </span>
+                <span className="px-3 text-[10px] text-[#52525b]">Score off</span>
               )}
             </div>
           </div>

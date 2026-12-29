@@ -8,6 +8,7 @@ import {
   ChevronRight,
   Grid,
   Repeat,
+  MapPin,
 } from 'lucide-react';
 import ShotPreview from './ShotPreview.jsx';
 
@@ -16,7 +17,7 @@ function formatSmpte(sec) {
   const mins = Math.floor(safe / 60);
   const secs = Math.floor(safe % 60);
   const frames = Math.floor((safe % 1) * 30);
-  return `00:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}:${String(frames).padStart(2, '0')}`;
+  return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}:${String(frames).padStart(2, '0')}`;
 }
 
 export default function MonitorDeck({
@@ -38,7 +39,6 @@ export default function MonitorDeck({
   const [loop, setLoop] = useState(false);
   const [vuLevel, setVuLevel] = useState([0, 0]);
 
-  // Subtle animated stereo VU meter during playback
   useEffect(() => {
     const activeAudio = isPlaying && (musicEnabled || (audioUrl && !audioMuted));
     if (!activeAudio) {
@@ -46,46 +46,45 @@ export default function MonitorDeck({
       return;
     }
     const id = setInterval(() => {
-      setVuLevel([
-        0.35 + Math.random() * 0.58,
-        0.3 + Math.random() * 0.62,
-      ]);
+      setVuLevel([0.35 + Math.random() * 0.58, 0.3 + Math.random() * 0.62]);
     }, 95);
     return () => clearInterval(id);
   }, [isPlaying, musicEnabled, audioUrl, audioMuted]);
 
   const resLabel = aspectRatio === '9:16' ? '1080×1920' : '1920×1080';
-  const bars = 10;
+  const bars = 8;
 
   return (
-    <section className="flex flex-col min-h-0 overflow-hidden studio-stage-bg border-r border-[#cfc8ba]">
-      {/* Program Monitor Top Header Strip */}
-      <div className="h-7 px-3 border-b border-[#cfc8ba] bg-[#f9f7f3] flex items-center justify-between text-[11px] shrink-0">
-        <div className="flex items-center gap-2">
-          <span className="font-semibold text-[#18181b]">Program</span>
-          <span className="font-mono-tech text-[10px] text-[#7a7469]">{resLabel} · 30fps</span>
+    <section className="flex flex-col min-h-0 overflow-hidden studio-stage-bg border-r border-[#26262e]">
+      {/* Slim Monitor Header */}
+      <div className="h-8 px-3 border-b border-[#222229] bg-[#121215] flex items-center justify-between text-[11px] shrink-0">
+        <div className="flex items-center gap-2 min-w-0">
+          <span className="font-medium text-[#e4e4e7]">Preview</span>
+          <span className="font-mono-tech text-[10px] text-[#71717a]">{resLabel}</span>
+          {shot?.location && (
+            <span className="hidden sm:inline-flex items-center gap-1 text-[10px] text-[#a1a1aa] px-1.5 py-0.5 rounded bg-[#1e1e23]">
+              <MapPin className="w-2.5 h-2.5" style={{ color: preset.accent }} />
+              {shot.location}
+            </span>
+          )}
         </div>
-        <div className="flex items-center gap-1.5">
-          <button
-            onClick={() => setShowSafeArea((s) => !s)}
-            title="Toggle Safe Area Grid"
-            className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] cursor-pointer border"
-            style={{
-              backgroundColor: showSafeArea ? '#18181b' : 'transparent',
-              borderColor: showSafeArea ? '#18181b' : 'transparent',
-              color: showSafeArea ? '#f9f7f3' : '#6b665c',
-            }}
-          >
-            <Grid className="w-2.5 h-2.5" /> Safe
-          </button>
-          <span className="text-[10px] text-[#7a7469] hidden sm:inline">{preset.name}</span>
-        </div>
+        <button
+          onClick={() => setShowSafeArea((s) => !s)}
+          title="Safe area guides"
+          className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] cursor-pointer transition-colors"
+          style={{
+            backgroundColor: showSafeArea ? '#26262d' : 'transparent',
+            color: showSafeArea ? '#f4f4f5' : '#8e8e98',
+          }}
+        >
+          <Grid className="w-3 h-3" /> Guides
+        </button>
       </div>
 
-      {/* Main Framed Monitor Viewport */}
+      {/* Main Cinema Viewport */}
       <div className="flex-1 p-4 sm:p-6 flex items-center justify-center min-h-0 overflow-hidden">
-        <div className="relative w-full max-w-2xl">
-          <div className="relative rounded-xl overflow-hidden bg-[#09090b] shadow-[0_14px_40px_rgba(24,24,27,0.22)] ring-1 ring-[#18181b]/15">
+        <div className="relative w-full max-w-3xl">
+          <div className="relative rounded-xl overflow-hidden bg-[#09090b] shadow-[0_20px_50px_rgba(0,0,0,0.6)] ring-1 ring-white/[0.08]">
             <ShotPreview
               shot={shot}
               preset={preset}
@@ -93,90 +92,87 @@ export default function MonitorDeck({
               playTime={playTime}
               aspectRatio={aspectRatio}
             />
-
-            {/* Optional Safe Area Grid Overlay */}
             {showSafeArea && (
               <div className="pointer-events-none absolute inset-0">
-                <div className="absolute inset-[10%] border border-dashed border-white/45" />
-                <div className="absolute inset-y-0 left-1/2 border-l border-white/25" />
-                <div className="absolute inset-x-0 top-1/2 border-t border-white/25" />
+                <div className="absolute inset-[10%] border border-dashed border-white/35" />
+                <div className="absolute inset-y-0 left-1/2 border-l border-white/15" />
+                <div className="absolute inset-x-0 top-1/2 border-t border-white/15" />
               </div>
             )}
           </div>
         </div>
       </div>
 
-      {/* Clean Transport Bar & VU Meter */}
-      <div className="h-12 px-3 border-t border-[#cfc8ba] bg-[#f9f7f3] flex items-center justify-between gap-2 shrink-0 select-none">
-        {/* Crisp LED Timecode */}
-        <div className="px-2.5 py-1 rounded-md bg-[#18181b] font-mono-tech text-[11px] tabular-nums tracking-wider text-[#f9f7f3] shrink-0">
+      {/* Transport Bar */}
+      <div className="h-12 px-3 border-t border-[#26262e] bg-[#151518] flex items-center justify-between gap-2 shrink-0 select-none">
+        <div className="font-mono-tech text-xs tabular-nums text-[#e4e4e7] bg-[#0d0d0f] border border-[#26262e] px-2.5 py-1 rounded-md shrink-0">
           {formatSmpte(playTime)}
+          <span className="text-[#5f5f6a]"> / {formatSmpte(totalDuration)}</span>
         </div>
 
-        {/* Center Transport Buttons */}
         <div className="flex items-center gap-1">
           <button
             onClick={() => onSeek(0)}
             title="Start"
-            className="p-1.5 rounded-md hover:bg-[#e9e5dc] text-[#524e46] hover:text-[#18181b] cursor-pointer"
+            className="p-1.5 rounded-md hover:bg-[#1e1e23] text-[#a1a1aa] hover:text-white cursor-pointer"
           >
             <SkipBack className="w-3.5 h-3.5" />
           </button>
           <button
             onClick={onPrevClip}
-            title="Previous clip"
-            className="p-1.5 rounded-md hover:bg-[#e9e5dc] text-[#524e46] hover:text-[#18181b] cursor-pointer"
+            title="Previous scene"
+            className="p-1.5 rounded-md hover:bg-[#1e1e23] text-[#a1a1aa] hover:text-white cursor-pointer"
           >
             <ChevronLeft className="w-3.5 h-3.5" />
           </button>
           <button
             onClick={onTogglePlay}
             title="Play / Pause (Space)"
-            className="px-3.5 py-1.5 rounded-full cursor-pointer flex items-center gap-1.5 text-xs font-semibold bg-[#ff5a26] text-white hover:bg-[#e54b1b] shadow-sm"
+            className="px-3.5 py-1.5 rounded-full cursor-pointer flex items-center gap-1.5 text-xs font-semibold transition-colors"
+            style={{ backgroundColor: preset.accent, color: '#0d0d0f' }}
           >
             {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
             <span className="hidden sm:inline">{isPlaying ? 'Pause' : 'Play'}</span>
           </button>
           <button
             onClick={onNextClip}
-            title="Next clip"
-            className="p-1.5 rounded-md hover:bg-[#e9e5dc] text-[#524e46] hover:text-[#18181b] cursor-pointer"
+            title="Next scene"
+            className="p-1.5 rounded-md hover:bg-[#1e1e23] text-[#a1a1aa] hover:text-white cursor-pointer"
           >
             <ChevronRight className="w-3.5 h-3.5" />
           </button>
           <button
             onClick={() => onSeek(totalDuration)}
             title="End"
-            className="p-1.5 rounded-md hover:bg-[#e9e5dc] text-[#524e46] hover:text-[#18181b] cursor-pointer"
+            className="p-1.5 rounded-md hover:bg-[#1e1e23] text-[#a1a1aa] hover:text-white cursor-pointer"
           >
             <SkipForward className="w-3.5 h-3.5" />
           </button>
           <button
             onClick={() => setLoop((l) => !l)}
-            title="Loop toggle"
+            title="Loop"
             className="hidden sm:inline-flex p-1.5 rounded-md cursor-pointer"
             style={{
-              backgroundColor: loop ? '#e9e5dc' : 'transparent',
-              color: loop ? '#18181b' : '#7a7469',
+              backgroundColor: loop ? '#26262d' : 'transparent',
+              color: loop ? '#f4f4f5' : '#71717a',
             }}
           >
             <Repeat className="w-3.5 h-3.5" />
           </button>
         </div>
 
-        {/* Stereo Level Meter */}
-        <div className="hidden md:flex flex-col gap-0.5 px-2 py-1 rounded-md bg-[#ece8e0] border border-[#cfc8ba] shrink-0" title="Audio Level VU">
+        <div className="hidden md:flex flex-col gap-0.5 px-2 py-1 rounded-md bg-[#0d0d0f] border border-[#26262e] shrink-0" title="Audio level">
           {[0, 1].map((ch) => (
             <div key={ch} className="flex items-center gap-[2px]">
-              <span className="text-[7px] font-mono-tech text-[#7a7469] w-2">{ch === 0 ? 'L' : 'R'}</span>
+              <span className="text-[7px] font-mono-tech text-[#5f5f6a] w-2">{ch === 0 ? 'L' : 'R'}</span>
               {Array.from({ length: bars }).map((_, idx) => {
                 const lit = vuLevel[ch] * bars > idx;
-                const color = idx >= 8 ? '#ff5a26' : idx >= 6 ? '#d97706' : '#2f855a';
+                const color = idx >= 7 ? '#ef4444' : idx >= 5 ? '#f59e0b' : '#22c55e';
                 return (
                   <span
                     key={idx}
                     className="w-1.5 h-1.5 rounded-[1px] transition-colors duration-75"
-                    style={{ backgroundColor: lit ? color : '#d8d2c7' }}
+                    style={{ backgroundColor: lit ? color : '#1e1e23' }}
                   />
                 );
               })}
