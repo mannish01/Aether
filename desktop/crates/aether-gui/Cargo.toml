@@ -1,0 +1,11 @@
+[package]
+name = "aether-gui"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+aether-core = { path = "../aether-core" }
+aether-app = { path = "../aether-app" }
+eframe = "0.31"
+serde_json.workspace = true
+anyhow.workspace = true

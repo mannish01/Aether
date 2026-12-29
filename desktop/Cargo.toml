@@ -8,6 +8,7 @@ members = [
     "crates/aether-audio",
     "crates/aether-app",
     "crates/aether-cli",
+    "crates/aether-gui",
 ]
 
 [workspace.package]
