@@ -1,49 +1,72 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #09090b;
-  --panel: #111114;
-  --surface: #18181c;
-  --surface-2: #202026;
-  --border: #26262c;
-  --text: #f4f4f5;
-  --muted: #8b8b96;
-  --accent: #e4c07a;
-  --accent-dim: rgba(228, 192, 122, 0.14);
+  --bg: #14110e;
+  --panel: #1d1814;
+  --surface: #26201a;
+  --surface-2: #302820;
+  --border: #3d3329;
+  --text: #f4ebd9;
+  --muted: #9c8d7a;
+  --accent: #e85d2a;
+  --accent-dim: rgba(232, 93, 42, 0.16);
 }
 
-/* Subtle pro studio canvas grid behind preview */
+/* Warm retro darkroom desk backdrop behind preview */
 .studio-stage-bg {
-  background-color: #09090b;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px);
-  background-size: 20px 20px;
+  background-color: #100d0a;
+  background-image:
+    radial-gradient(rgba(244, 235, 217, 0.04) 1px, transparent 1px),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 240, 210, 0.012) 0px,
+      rgba(255, 240, 210, 0.012) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+  background-size: 22px 22px, 100% 3px;
 }
 
-/* Sleek slim range sliders */
+/* Subtle retro filmstrip perforations on timeline */
+.retro-filmstrip {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(244, 235, 217, 0.14) 0px,
+    rgba(244, 235, 217, 0.14) 6px,
+    transparent 6px,
+    transparent 14px
+  );
+  background-size: 100% 4px;
+  background-repeat: no-repeat;
+}
+
+/* Tactile analog hardware slider */
 input[type='range'] {
   -webkit-appearance: none;
   appearance: none;
-  height: 4px;
-  border-radius: 999px;
-  background: #2c2c34;
+  height: 5px;
+  border-radius: 2px;
+  background: #0d0b09;
+  border: 1px solid #3d3329;
   outline: none;
 }
 
 input[type='range']::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 12px;
-  height: 12px;
-  border-radius: 999px;
-  background: #fafafa;
-  border: 2px solid #09090b;
+  width: 11px;
+  height: 15px;
+  border-radius: 2px;
+  background: #f4ebd9;
+  border: 1px solid #14110e;
+  box-shadow: 0 2px 0 #0d0b09;
   cursor: pointer;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
-  transition: transform 0.12s ease;
+  transition: transform 0.1s ease;
 }
 
 input[type='range']::-webkit-slider-thumb:hover {
-  transform: scale(1.2);
+  background: #f0a830;
+  transform: scale(1.1);
 }
 
 * {

@@ -169,9 +169,9 @@ export default function Timeline({
   }
 
   return (
-    <div className="border-t border-[#242429] bg-[#111114] flex flex-col select-none shrink-0">
+    <div className="border-t-2 border-[#3d3329] bg-[#1a1511] flex flex-col select-none shrink-0">
       {/* Timeline Toolbar */}
-      <div className="h-10 px-3 border-b border-[#222228] flex items-center justify-between gap-2 overflow-x-auto bg-[#141418]">
+      <div className="h-10 px-3 border-b border-[#342b22] flex items-center justify-between gap-2 overflow-x-auto bg-[#211b16]">
         <div className="flex items-center gap-1.5 shrink-0">
           <button
             onClick={() => onSeek(0)}
@@ -278,36 +278,37 @@ export default function Timeline({
       {/* Track Headers + Scrollable Multi-Track Body */}
       <div className="flex min-h-0">
         {/* Sticky Left Track Labels */}
-        <div className="w-16 sm:w-20 border-r border-[#242429] bg-[#131317] shrink-0 flex flex-col">
-          <div className="h-6 border-b border-[#222228] px-2 flex items-center justify-center text-[8px] font-mono-tech uppercase tracking-widest text-[#6b6b76]">
-            Track
+        <div className="w-16 sm:w-20 border-r border-[#3d3329] bg-[#1d1814] shrink-0 flex flex-col">
+          <div className="h-6 border-b border-[#342b22] px-2 flex items-center justify-center text-[8px] font-mono-tech uppercase tracking-widest text-[#9c8d7a]">
+            REEL
           </div>
-          <div className="h-16 border-b border-[#222228] flex items-center justify-center gap-1 text-[10px] font-mono-tech text-[#e4e4e7]" title="Video track">
+          <div className="h-16 border-b border-[#342b22] flex items-center justify-center gap-1 text-[10px] font-mono-tech text-[#f4ebd9]" title="Video track">
             <Image className="w-3 h-3 shrink-0" style={{ color: preset.accent }} />
             <span>V1</span>
           </div>
-          <div className="h-7 border-b border-[#222228] flex items-center justify-center gap-1 text-[10px] font-mono-tech text-violet-300" title="Captions track">
+          <div className="h-7 border-b border-[#342b22] flex items-center justify-center gap-1 text-[10px] font-mono-tech text-[#e0c078]" title="Captions track">
             <Type className="w-3 h-3 shrink-0" />
             <span>T1</span>
           </div>
-          <div className="h-9 border-b border-[#222228] px-1.5 flex items-center justify-center gap-1 text-[10px] font-mono-tech text-emerald-300" title="Voice-over track">
+          <div className="h-9 border-b border-[#342b22] px-1.5 flex items-center justify-center gap-1 text-[10px] font-mono-tech text-[#67b380]" title="Voice-over track">
             <span>A1</span>
             <button
               onClick={onToggleAudioMute}
               title={audioMuted ? 'Unmute' : 'Mute'}
-              className="hover:text-white cursor-pointer"
+              className="hover:text-[#f4ebd9] cursor-pointer"
             >
-              {audioMuted ? <VolumeX className="w-3 h-3 text-rose-400" /> : <Volume2 className="w-3 h-3" />}
+              {audioMuted ? <VolumeX className="w-3 h-3 text-[#e85d2a]" /> : <Volume2 className="w-3 h-3" />}
             </button>
           </div>
           <div className="h-8 px-1.5 flex items-center justify-center gap-1 text-[10px] font-mono-tech" title="Ambient score">
             <button
               onClick={onToggleMusic}
               title={musicEnabled ? 'Mute score' : 'Enable score'}
-              className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[9px] cursor-pointer transition-colors"
+              className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-sm text-[9px] border cursor-pointer transition-colors"
               style={{
-                backgroundColor: musicEnabled ? 'rgba(56, 189, 248, 0.16)' : '#1e1e24',
-                color: musicEnabled ? '#7dd3fc' : '#71717a',
+                backgroundColor: musicEnabled ? 'rgba(79, 154, 181, 0.2)' : '#26201a',
+                borderColor: musicEnabled ? '#4f9ab5' : '#3d3329',
+                color: musicEnabled ? '#8fd0e8' : '#8e7f6d',
               }}
             >
               <Music className="w-2.5 h-2.5" />
@@ -334,12 +335,12 @@ export default function Timeline({
             <div
               ref={rulerRef}
               onPointerDown={startRulerScrub}
-              className="h-6 border-b border-[#202026] bg-[#121216] relative cursor-ew-resize"
+              className="h-6 border-b border-[#342b22] bg-[#16120e] relative cursor-ew-resize"
             >
               {ticks.map((t) => (
                 <div
                   key={t}
-                  className="absolute top-0 bottom-0 border-l border-[#2a2a33] pl-1 flex items-end pb-0.5 text-[9px] font-mono-tech text-[#6f6f79]"
+                  className="absolute top-0 bottom-0 border-l border-[#3d3329] pl-1 flex items-end pb-0.5 text-[9px] font-mono-tech text-[#9c8d7a]"
                   style={{ left: t * pxPerSec }}
                 >
                   {t}s
@@ -366,7 +367,7 @@ export default function Timeline({
             </div>
 
             {/* V1 Video Track */}
-            <div className="h-16 border-b border-[#222228] relative bg-[#09090b]">
+            <div className="h-16 border-b border-[#342b22] relative bg-[#0d0b09] retro-filmstrip">
               {shots.map((shot, idx) => {
                 const dur = trimState?.idx === idx ? trimState.liveDur : shot.end - shot.start;
                 const width = Math.max(28, dur * pxPerSec);
@@ -466,7 +467,7 @@ export default function Timeline({
             </div>
 
             {/* C1 Caption Track */}
-            <div className="h-7 border-b border-[#222228] relative bg-[#0d0d11]">
+            <div className="h-7 border-b border-[#342b22] relative bg-[#120f0c]">
               {shots.map((shot, idx) => {
                 if (shot.hideCaption) return null;
                 const width = Math.max(20, (shot.end - shot.start) * pxPerSec - 2);
@@ -478,7 +479,7 @@ export default function Timeline({
                       onSeek(shot.start);
                     }}
                     style={{ left: shot.start * pxPerSec, width }}
-                    className="absolute top-1 bottom-1 rounded bg-violet-500/15 border border-violet-400/30 px-1.5 flex items-center text-[9px] text-violet-200 truncate cursor-pointer hover:border-violet-300/60"
+                    className="absolute top-1 bottom-1 rounded-sm bg-[#e0c078]/15 border border-[#e0c078]/40 px-1.5 flex items-center text-[9px] font-mono-tech text-[#f4dfb0] truncate cursor-pointer hover:border-[#f0a830]"
                   >
                     {shot.text}
                   </div>
@@ -525,7 +526,7 @@ export default function Timeline({
             <div className="h-8 relative bg-[#0b0b0e] flex items-center">
               {musicEnabled ? (
                 <div
-                  className="h-5 rounded px-2 flex items-center justify-between text-[9px] font-mono-tech border bg-sky-500/15 border-sky-400/35 text-sky-200"
+                  className="h-5 rounded-sm px-2 flex items-center justify-between text-[9px] font-mono-tech border bg-[#4f9ab5]/18 border-[#4f9ab5]/50 text-[#9cd6eb]"
                   style={{
                     width: Math.max(100, totalDuration * pxPerSec),
                   }}

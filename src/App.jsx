@@ -808,17 +808,17 @@ export default function App() {
 
   return (
     <div
-      className="h-dvh flex flex-col bg-[#09090b] text-[#f4f4f5] overflow-hidden"
+      className="h-dvh flex flex-col bg-[#14110e] text-[#f4ebd9] overflow-hidden"
       style={{ '--accent': preset.accent, '--accent-dim': preset.accentDim }}
     >
       {audioUrl && <audio ref={audioRef} src={audioUrl} className="hidden" />}
 
-      {/* Top Studio Header */}
-      <header className="h-12 px-3 sm:px-4 border-b border-[#242429] bg-[#111114] flex items-center justify-between gap-2 shrink-0">
+      {/* Top Retro Tape-Deck Header */}
+      <header className="h-12 px-3 sm:px-4 border-b-2 border-[#3d3329] bg-[#1d1814] flex items-center justify-between gap-2 shrink-0">
         <div className="flex items-center gap-2.5 min-w-0">
-          <div className="flex items-center gap-1.5 shrink-0">
-            <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: preset.accent }} />
-            <span className="font-semibold tracking-tight text-sm">aether</span>
+          <div className="flex items-center gap-2 shrink-0">
+            <span className="w-2.5 h-2.5 rounded-full animate-pulse shadow-[0_0_8px_currentColor]" style={{ backgroundColor: preset.accent, color: preset.accent }} />
+            <span className="font-mono-tech font-bold uppercase tracking-[0.2em] text-sm text-[#f4ebd9]">Aether</span>
           </div>
           <span className="text-[#3a3a45] hidden sm:inline">/</span>
           <input
@@ -939,7 +939,7 @@ export default function App() {
           </button>
           <button
             onClick={() => setShowExportModal(true)}
-            className="ml-1 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer bg-[#fafafa] text-[#09090b] hover:bg-white transition-colors"
+            className="ml-1 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-[11px] font-mono-tech font-bold uppercase tracking-wider cursor-pointer bg-[#f4ebd9] text-[#14110e] hover:bg-[#f0a830] border-b-2 border-[#9c8d7a] active:translate-y-[1px] transition-colors"
           >
             <Download className="w-3.5 h-3.5" /> Export
           </button>
@@ -1047,7 +1047,7 @@ export default function App() {
         </section>
 
         {/* RIGHT: AI Editing Agent / Manual Clip Inspector */}
-        <aside className="border-t lg:border-t-0 lg:border-l border-[#242429] bg-[#111114] flex flex-col min-h-0 overflow-hidden">
+        <aside className="border-t lg:border-t-0 lg:border-l border-[#3d3329] bg-[#1d1814] flex flex-col min-h-0 overflow-hidden">
           <div className="flex border-b border-[#24242b] p-1.5 gap-1 shrink-0">
             <button
               onClick={() => setRightTab('agent')}

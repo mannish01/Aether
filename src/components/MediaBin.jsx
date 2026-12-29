@@ -66,9 +66,9 @@ export default function MediaBin({
   };
 
   return (
-    <aside className="hidden lg:flex border-r border-[#242429] flex-col min-h-0 overflow-hidden bg-[#111114]">
+    <aside className="hidden lg:flex border-r border-[#3d3329] flex-col min-h-0 overflow-hidden bg-[#1d1814]">
       {/* Icon-led Tabs */}
-      <div className="grid grid-cols-5 border-b border-[#242429] p-1.5 gap-1 shrink-0">
+      <div className="grid grid-cols-5 border-b border-[#3d3329] p-1.5 gap-1 shrink-0 bg-[#181410]">
         {[
           { id: 'media', label: 'Media', Icon: FolderPlus },
           { id: 'clips', label: 'Clips', Icon: ImageIcon },
@@ -82,8 +82,8 @@ export default function MediaBin({
               key={id}
               onClick={() => setTab(id)}
               title={label}
-              className={`py-1.5 rounded-lg text-[10px] font-medium flex flex-col items-center justify-center gap-0.5 cursor-pointer transition-all ${
-                active ? 'bg-[#202026] text-white' : 'text-[#7c7c88] hover:text-[#d4d4d8]'
+              className={`py-1.5 rounded-sm text-[9.5px] font-mono-tech uppercase flex flex-col items-center justify-center gap-0.5 cursor-pointer transition-all border ${
+                active ? 'bg-[#302820] text-[#f4ebd9] border-[#4d3f31]' : 'text-[#8e7f6d] hover:text-[#f4ebd9] border-transparent'
               }`}
               style={active ? { color: preset.accent } : undefined}
             >
@@ -98,9 +98,9 @@ export default function MediaBin({
       <div className="flex-1 overflow-y-auto p-2.5 space-y-3 min-h-0">
         {tab === 'media' && (
           <>
-            <label className="w-full py-2.5 px-3 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-dashed border-white/[0.14] hover:border-[var(--accent)] flex items-center justify-center gap-2 cursor-pointer transition-colors">
+            <label className="w-full py-2.5 px-3 rounded-sm bg-[#26201a] hover:bg-[#302820] border border-dashed border-[#5a4b3b] hover:border-[var(--accent)] flex items-center justify-center gap-2 cursor-pointer transition-colors">
               <Upload className="w-3.5 h-3.5" style={{ color: preset.accent }} />
-              <span className="text-[11px] font-medium text-[#e6e5df]">Import media</span>
+              <span className="text-[10.5px] font-mono-tech uppercase text-[#f4ebd9]">Import Media</span>
               <input
                 type="file"
                 multiple
@@ -158,13 +158,13 @@ export default function MediaBin({
             {/* Archive Search */}
             <form
               onSubmit={handleSearchArchive}
-              className="flex items-center gap-1 p-1 rounded-xl bg-[#14141a] border border-white/[0.07] focus-within:border-[var(--accent)]"
+              className="flex items-center gap-1 p-1 rounded-sm bg-[#100d0a] border border-[#3d3329] focus-within:border-[var(--accent)]"
             >
               <input
                 value={searchQ}
                 onChange={(e) => setSearchQ(e.target.value)}
-                placeholder="Search archive..."
-                className="flex-1 min-w-0 bg-transparent px-2 py-1 text-[11px] outline-none placeholder:text-[#666673]"
+                placeholder="ARCHIVE SEARCH..."
+                className="flex-1 min-w-0 bg-transparent px-2 py-1 text-[10.5px] font-mono-tech outline-none placeholder:text-[#6f6253]"
               />
               <button
                 type="submit"
