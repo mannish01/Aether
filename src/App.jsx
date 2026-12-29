@@ -228,9 +228,8 @@ export default function App() {
         }}
       />
 
-      {/* Hard 3D Mechanical Navbar */}
+      {/* Hard 3D Extruded Navbar */}
       <Navbar3D
-        scrollProgress={scrollProgress}
         onDownload={() => {
           setJoined(false);
           setModalPlatform(osLabel);
