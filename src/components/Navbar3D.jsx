@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Download } from 'lucide-react';
+import PixelLogo from './ui/PixelLogo.jsx';
 
 const NAV_ITEMS = [
   { id: 'features', label: 'Features' },
@@ -43,16 +44,13 @@ export default function Navbar3D({ scrollProgress = 0, onDownload }) {
         {/* Hard 3D Logo Keycap */}
         <a
           href="#top"
-          className="group inline-flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-gradient-to-b from-[#232c40] to-[#161c2a] border border-[#36435e] transition-all duration-100 active:translate-y-[3px] shrink-0"
+          className="group inline-flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-gradient-to-b from-[#232c40] to-[#161c2a] border border-[#36435e] transition-all duration-100 active:translate-y-[3px] shrink-0"
           style={{
             boxShadow:
               'inset 0 1px 0 rgba(255,255,255,0.25), 0 4px 0 #0a0d15, 0 6px 12px rgba(0,0,0,0.5)',
           }}
         >
-          <span
-            className="w-2.5 h-2.5 rounded-full bg-[#2363f5] border border-[#8db0ff]"
-            style={{ boxShadow: '0 0 10px #2363f5, inset 0 1px 1px rgba(255,255,255,0.6)' }}
-          />
+          <PixelLogo size={20} className="transition-transform duration-150 group-hover:scale-110" />
           <span className="font-display font-extrabold tracking-tight text-sm text-white leading-none">
             aether
           </span>
